@@ -1,0 +1,35 @@
+# 3DIC Agent Skills
+
+Paper-derived workflows help choose **which tier to use** and **where cross-tier signals should connect** in face-to-face 3D IC design. Each method describes its inputs, the decision it supports, and the evidence to inspect.
+
+[简体中文](README.zh-CN.md) · [Benchmark catalog](benchmarks/README.md) · [Evaluation results](docs/evaluation.md)
+
+## Skills
+
+| Skill | Design stage | What it helps you decide |
+|---|---|---|
+| [RTL-3D](skills/rtl-3d/SKILL.md) | Architecture and tier partitioning | Which proposed tier assignment to replay and whether the routed result meets interface timing and physical constraints |
+| [BTAssign](skills/btassign/SKILL.md) | Stack interconnect | Which signals competing for bonding sites or escape resources should be reassigned together |
+
+The broader workflow covers architecture and tier partitioning, RTL design and verification, physical implementation, and stack interconnect and multiphysics analysis. These two methods address specific decisions and use physical implementation feedback to check them. [Chiplet design automation survey](https://doi.org/10.1145/3796529) · [3D IC physical design survey](https://www.cse.cuhk.edu.hk/~byu/papers/C255-ISPD2025-3DSurvey.pdf)
+
+## Start here
+
+1. Open the relevant `SKILL.md` and give it to your coding agent as instructions.
+2. Supply your permitted candidates, design constraints, and tool reports. For RTL-3D, have one known legal routed comparison available. For BTAssign, supply bonding geometry and escape capacities.
+3. Use the workflow to choose the next replay or joint edit. Keep the physical checks and original timing or routing evidence with the final decision.
+
+## Reported results
+
+| Method | Cases | Matched comparisons |
+|---|---|---|
+| RTL-3D | TPU 4×4 and JPEG | 5/5 improvements on each circuit. Median paired gains of +10.18 and +22.50 benchmark points |
+| BTAssign | SweRV and `bp`, 384 cross-tier signals per case | 10/10 comparisons improved official cost by at least 200 points. Median cost reductions of 1,305 and 2,132 |
+
+The results were measured with the frozen configurations described in the evaluation notes. RTL-3D benchmark points and BTAssign contest costs use different scales. [Evaluation protocol and scope](docs/evaluation.md)
+
+## Sources
+
+The method names follow the original papers. The reader-facing instructions describe the decisions tested in this project. The repository layout draws on the per-skill entry points and verification reports in [r2g-skills](https://github.com/ShenShan123/r2g-skills) and the [Auto-EDA workflow](https://github.com/amir-ghz/Auto-EDA#how-it-works).
+
+[RTL-3D paper](https://www.cse.cuhk.edu.hk/~byu/papers/C345-DAC2026-RTL-3D.pdf) · [BTAssign paper](https://www.cse.cuhk.edu.hk/~byu/papers/C202-ISPD2024-BTAssign.pdf)
