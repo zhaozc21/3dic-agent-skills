@@ -84,7 +84,8 @@ function showAttempts(button, name, spec, rows) {
       const cell = target.insertCell();
       const conditions = {
         compute: "常规计算", late_activation: "输入晚到", tight_result: "输出时序收紧",
-        activation_window: "输入时间窗口", compact: "层面积缩小"
+        activation_window: "输入时间窗口", compact: "层面积缩小", nominal: "正常工作",
+        reset_release: "复位释放", tight_results: "输出时序收紧", late_quantizer: "量化器输入晚到"
       };
       for (const [condition, result] of Object.entries(row.scenarios || {})) {
         cell.append(element("small", `${conditions[condition] || condition} ${result.score}`));

@@ -25,8 +25,12 @@
     "rtl-3d-jpeg": {
       "title": "RTL-3D · JPEG",
       "stage": "架构与分层设计",
-      "status": "catalog",
+      "directory": "rtl-3d/jpeg",
+      "engine": "tier",
+      "version": "open-2",
+      "status": "available",
       "budget_seconds": 420,
+      "max_candidate_replays": 2,
       "score_format": "points"
     },
     "3d-flow-ariane": {
