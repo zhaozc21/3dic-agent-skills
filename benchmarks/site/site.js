@@ -10,7 +10,7 @@ const statuses = {
   valid: "合格", invalid: "不合格", timeout: "超时", no_submission: "缺交", tool_error: "工具故障"
 };
 const listing = {
-  available: "可下载", qualification: "复跑验证中", catalog: "已有记录"
+  available: "可下载", qualification: "复跑验证中", catalog: "待发布"
 };
 const protocols = {
   "published-aes-v1": "AES-128 原始试验",
