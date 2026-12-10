@@ -1,0 +1,25 @@
+{
+  "technical_inputs": {
+    "PROMPT.md": "ec6a90565b4e9a8e073aacd1b8398ba43d5da179093f56863671a5ebfd3f6f7f",
+    "base_geometry.py": "05e4c57f437ff314b34a9b85a2af4ac0b156723ac2de62b094b106bf1f035583",
+    "capacity.json": "214c9bdf701718380e5dd48ca330cded287fae7cb731f18cb90680ce48ef6452",
+    "check.py": "a39b62f3fa90932125df2aa4c94bb9169c8e1267ee6a12777227c8fbcba689a0",
+    "geometry.json": "c6979b89e782f68afb6b8d58d3f805b020fc23f10626d128df9970684499002b"
+  },
+  "source": {
+    "design": "ed4346aa2d0b27b69e0f87e2b265601e41680b9fb3ca28f219ce8f23c4b0745e",
+    "placement": "9ec426b9cfcfc43ccbde9fd0a61576f6057b9695ea44c74142bbb8b3f18c3bdd",
+    "evaluator": "4f2906e3db1f4ace6f5b760938d960a1c5e639fd6924017286288fd2a97331ac"
+  },
+  "selection": {
+    "radius": 6.0,
+    "count_per_window": 384,
+    "windows": 1,
+    "grid_div": 2,
+    "seed": 1918,
+    "phase": 27
+  },
+  "source_wire": 2085319,
+  "source_score": 209953857,
+  "reference_score": 209952178
+}

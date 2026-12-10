@@ -50,14 +50,20 @@
     "btassign-swerv": {
       "title": "BTAssign · SweRV",
       "stage": "堆叠互连与物理场分析",
-      "status": "catalog",
+      "directory": "btassign/swerv",
+      "engine": "bond",
+      "version": "1",
+      "status": "available",
       "budget_seconds": 420,
       "score_format": "contest"
     },
     "btassign-bp": {
       "title": "BTAssign · bp",
       "stage": "堆叠互连与物理场分析",
-      "status": "catalog",
+      "directory": "btassign/bp",
+      "engine": "bond",
+      "version": "1",
+      "status": "available",
       "budget_seconds": 420,
       "score_format": "contest"
     }

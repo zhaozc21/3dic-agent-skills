@@ -12,7 +12,8 @@ from .workspace import ROOT, cases, read_json, write_json
 
 FIELDS = (
     "case", "case_version", "model", "agent", "effort", "protocol", "attempt", "status",
-    "score", "full_credit", "elapsed_seconds", "budget_seconds", "native_replay_count", "mode", "reason",
+    "score", "full_credit", "elapsed_seconds", "budget_seconds", "native_replay_count", "feedback_calls",
+    "cost_change", "reference_gap", "mode", "reason",
 )
 STATUSES = {"valid", "invalid", "timeout", "no_submission", "tool_error"}
 MODES = {"bare", "skill", "practice"}

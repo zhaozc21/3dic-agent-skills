@@ -108,17 +108,18 @@ class Trial:
             raise ValueError("The prepared inputs changed")
 
     @classmethod
-    def prepare(cls, root, case):
+    def prepare(cls, root, case, materialize=None):
         source = case.directory / "inputs"
         trial = cls(root.resolve(), case)
         trial.root.mkdir(parents=True)
         shutil.copytree(source, trial.assets)
         unpack_inputs(case.directory, trial.assets)
+        if materialize is not None:
+            materialize(trial.assets)
         for directory in (trial.work, trial.receipts, trial.grading):
             directory.mkdir()
-        # The existing TPU probe utility opens its input list from the answer
-        # directory. Keep the data itself in the read-only inputs directory.
-        if case.engine == "tier":
+        # These question packets use paths relative to the answer directory.
+        if case.engine in ("tier", "placement", "bond"):
             for path in trial.assets.iterdir():
                 (trial.work / path.name).symlink_to(Path("..") / "inputs" / path.name,
                                                      target_is_directory=path.is_dir())
