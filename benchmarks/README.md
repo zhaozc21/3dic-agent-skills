@@ -6,7 +6,8 @@ Use Python 3.12 or later and run these commands from the repository root.
 `list` shows which cases have a downloadable package and the time allowed
 for each. The [AES-128 guide](aes128/README.md) gives the pinned EDA setup.
 Pass `--config` to `prepare` to check the host's EDA settings before it
-creates the trial. AES-128 checks the source revisions and executable paths.
+creates the trial. AES-128 checks the source revisions and executable paths
+and compiles a small simulation to verify the Verilator C++20 toolchain.
 RTL-3D checks the OpenROAD and Yosys versions, plus the calibration if
 configured. You can prepare the task files on their own by omitting `--config`.
 
