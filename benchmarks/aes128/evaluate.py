@@ -9,7 +9,7 @@ import subprocess
 import time
 
 from compare_candidates import parse_score
-from compose_action import compose
+from compose_action import FIELDS, compose
 from native_score import score
 from run_case import action_environment
 
@@ -21,11 +21,33 @@ def read(path):
     return json.loads(path.read_text())
 
 
+def replay_action(args):
+    proposal = read(args.submission) if args.submission else None
+    candidate = proposal.get("candidate") if isinstance(proposal, dict) else None
+    if args.baseline or candidate == "reference":
+        action = read(ROOT / "baseline.json")
+        for key in ("cells", "bonds"):
+            if key in action:
+                action[key] = str(ROOT / action[key])
+        return "reference", action
+
+    if candidate is not None:
+        if not isinstance(candidate, str):
+            raise ValueError("The timed submission must specify a candidate ID")
+        choices = candidate.split("-")
+        if len(choices) != len(FIELDS):
+            raise ValueError("A candidate ID must specify a partition, both tier placements and contacts")
+        proposal = dict(zip(FIELDS, choices, strict=True))
+
+    inputs = ROOT / "inputs"
+    return compose(proposal, read(inputs / "choices.json"), inputs, args.out / "cells.tsv")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--baseline", action="store_true")
-    mode.add_argument("--submission", type=Path, help="four choices from inputs/choices.json")
+    mode.add_argument("--submission", type=Path, help="four design choices or the timed submission JSON")
     mode.add_argument("--regrade", type=Path, help="trusted implementation directory from a previous native run")
     parser.add_argument("--taiwei", type=Path)
     parser.add_argument("--orfs", type=Path)
@@ -47,19 +69,10 @@ def main():
     identifier, returncode = None, 0
     implementation = args.regrade
     if implementation is None:
-        if args.baseline:
-            identifier = "reference"
-            action = read(ROOT / "baseline.json")
-            for key in ("cells", "bonds"):
-                if key in action:
-                    action[key] = str(ROOT / action[key])
-        else:
-            inputs = ROOT / "inputs"
-            try:
-                identifier, action = compose(read(args.submission), read(inputs / "choices.json"),
-                                             inputs, args.out / "cells.tsv")
-            except (OSError, ValueError) as error:
-                parser.error(str(error))
+        try:
+            identifier, action = replay_action(args)
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
         replay = args.out / "replay"
         completed = subprocess.run(
             ["bash", str(ROOT / "run_full_flow.sh"), str(args.taiwei.resolve(strict=True)),
