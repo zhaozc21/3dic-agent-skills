@@ -13,7 +13,7 @@ from .workspace import ROOT, cases, read_json, write_json
 FIELDS = (
     "case", "case_version", "model", "agent", "effort", "protocol", "attempt", "status",
     "score", "full_credit", "elapsed_seconds", "budget_seconds", "native_replay_count", "feedback_calls",
-    "cost_change", "reference_gap", "mode", "reason",
+    "cost_change", "reference_gap", "mode", "reason", "joined_wire_score", "joined_mode_scores",
 )
 STATUSES = {"valid", "invalid", "timeout", "no_submission", "tool_error"}
 MODES = {"bare", "skill", "practice"}
@@ -76,7 +76,11 @@ def build(out, records=()):
     with (output / "results.csv").open("x", newline="", encoding="utf-8-sig") as stream:
         writer = csv.DictWriter(stream, fieldnames=FIELDS, extrasaction="ignore")
         writer.writeheader()
-        writer.writerows(results)
+        for row in results:
+            csv_row = dict(row)
+            if "joined_mode_scores" in csv_row:
+                csv_row["joined_mode_scores"] = json.dumps(csv_row["joined_mode_scores"], sort_keys=True)
+            writer.writerow(csv_row)
 
     site = ROOT / "site"
     template = (site / "index.html").read_text(encoding="utf-8")

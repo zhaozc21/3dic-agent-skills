@@ -81,8 +81,11 @@ def practice(case, config, root, submission):
 
 def result_fields(case, result):
     if case.engine == "placement":
-        return (result.get("valid", False), result.get("rank"), result.get("full_credit", False),
-                {"reason": result.get("reason"), "scenario_ranks": result.get("scenario_ranks", {})})
+        detail = {"reason": result.get("reason"), "scenario_ranks": result.get("scenario_ranks", {})}
+        for key in ("joined_wire_score", "joined_mode_scores"):
+            if key in result:
+                detail[key] = result[key]
+        return result.get("valid", False), result.get("rank"), result.get("full_credit", False), detail
     return (result.get("legal", False), result.get("score"), result.get("full_credit", False),
             {key: result.get(key) for key in ("reason", "reference_gap", "cost_change")})
 

@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "open3dbench"))
 from check_coordinates import assess_coordinates
 from native_source import decode_native
 from proposal import rank
+import joined
 import source_layout
 
 
@@ -33,6 +34,19 @@ def conflicting_tiers(scenarios, layouts):
         for name, (tier, _, _) in layouts[label].items():
             instance = instance_ids[name]
             if partitions.setdefault(instance, tier) != tier:
+                conflicts.add(instance)
+    return sorted(conflicts)
+
+
+def conflicting_coordinates(scenarios, layouts):
+    positions = {}
+    conflicts = set()
+    for label, item in scenarios.items():
+        instance_ids = item["native_source"]["cell_ids"]
+        for name, position in layouts[label].items():
+            instance = instance_ids[name]
+            origin = tuple(item["cells"][name]["start"])
+            if positions.setdefault((instance, origin), tuple(position)) != tuple(position):
                 conflicts.add(instance)
     return sorted(conflicts)
 
@@ -72,6 +86,16 @@ def local_check(case_dir, source_files, proposal):
         if packet.get("shared_tiers"):
             conflicts = conflicting_tiers(packet["scenarios"], layouts)
             scores["shared_tiers"] = {"legal": not conflicts, "conflicts": conflicts}
+        if packet.get("shared_coordinates"):
+            conflicts = conflicting_coordinates(packet["scenarios"], layouts)
+            scores["shared_coordinates"] = {"legal": not conflicts, "conflicts": conflicts}
+        if packet.get("joined_layout"):
+            try:
+                joined.locations(packet["scenarios"], layouts)
+            except joined.JoinedConflict as error:
+                scores["joined_layout"] = {"legal": False, "reason": str(error)}
+            else:
+                scores["joined_layout"] = {"legal": True}
         results.append(scores)
     return results
 
@@ -129,9 +153,19 @@ def grade(case_dir, source, evaluator, submission, out):
         conflicts = conflicting_tiers(task, layouts)
         if conflicts:
             raise InvalidSubmission(f"An original instance changes tier between scenarios: {conflicts[0]}")
+    if packet.get("shared_coordinates"):
+        conflicts = conflicting_coordinates(task, layouts)
+        if conflicts:
+            raise InvalidSubmission(f"An instance with the same starting placement has inconsistent coordinates: {conflicts[0]}")
+    merged = None
+    if packet.get("joined_layout"):
+        try:
+            merged = joined.locations(task, layouts)
+        except joined.JoinedConflict as error:
+            raise InvalidSubmission(str(error)) from None
 
     out.mkdir(parents=True)
-    scored, failures = {}, {}
+    scored, failures, local_results = {}, {}, {}
     for label, item in task.items():
         native = item["native_source"]
         affected = set().union(*(design.incident[name] for name in native["cell_ids"].values()))
@@ -139,6 +173,7 @@ def grade(case_dir, source, evaluator, submission, out):
             raise ValueError(f"Native affected nets differ for {label}")
         case = restore(source_files, item)
         score = measure_coordinates(case, layouts[label])
+        local_results[label] = score
         measured_rank = rank(score)
         if len(measured_rank) == 4 and packet.get("score_order") == "wire_cost_first":
             legal, max_move, total_move, wire = measured_rank
@@ -163,6 +198,18 @@ def grade(case_dir, source, evaluator, submission, out):
                 raise ValueError(f"Native cost mismatch for {label}/{mode}")
     valid = all(value < (1,) for value in scored.values())
     result = [0, *(sum(v) for v in zip(*(row[1:] for row in scored.values())))] if valid else [1]
+    joined_score, joined_mode_scores = None, None
+    if valid and merged is not None:
+        try:
+            modes = packet.get("whole_layout_modes")
+            if modes:
+                joined_mode_scores = joined.grade_modes(design, task, merged, local_results, modes, out / "joined")
+                joined_score = max(joined_mode_scores.values())
+            else:
+                joined_score = joined.grade(design, task, merged, local_results, out / "joined")
+        except joined.JoinedConflict as error:
+            raise InvalidSubmission(str(error)) from None
+        result[1] = joined_score - judge["source"]["upstream_official_score"]
     if packet.get("shared_tiers"):
         full_credit = valid and result <= judge["reference_rank"]
     else:
@@ -172,6 +219,10 @@ def grade(case_dir, source, evaluator, submission, out):
     if failures:
         scenario, reason = next(iter(failures.items()))
         artifact["reason"] = f"{scenario} — {reason}"
+    if joined_score is not None:
+        artifact["joined_wire_score"] = joined_score
+    if joined_mode_scores is not None:
+        artifact["joined_mode_scores"] = joined_mode_scores
     (out / "grade.json").write_text(json.dumps(artifact, indent=2) + "\n")
     return artifact
 

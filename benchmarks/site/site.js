@@ -22,7 +22,15 @@ const scoreDetails = {
   routing: "依次比较布线溢出、95% 分位利用率、超出 90% 容量的用量。数值越小越好。",
   points: "满分 100。分数综合各工作条件下的分层选择和提交的时序证据。",
   placement: "依次比较各情景最大位移合计、总位移、官方连线代价变化。数值越小越好。",
+  "placement-joined": "先比较整份布局相对原版的官方连线代价变化。相同时再依次比较各窗口的最大位移合计和总位移。数值越小越好。",
+  "placement-robust": "同一份布局必须通过四种接点条件。取四种条件中最高的整版官方连线代价，与原版相比。相同时再比较各窗口的最大位移合计和总位移。数值越小越好。",
   contest: "分数为 ICCAD 官方连线代价。数值越小越好。"
+};
+const placementModes = {
+  nominal: "常规",
+  signal_escape: "信号接点预留",
+  test_escape: "测试接点预留",
+  congested_escape: "拥塞区接点预留"
 };
 
 function element(tag, value, className) {
@@ -41,9 +49,13 @@ function heading(table, columns) {
   }
 }
 
+function isPlacement(spec) {
+  return ["placement", "placement-joined", "placement-robust"].includes(spec.score_format);
+}
+
 function displayScore(row, spec) {
   if (row.score == null) return "—";
-  if (spec.score_format === "placement") {
+  if (isPlacement(spec)) {
     return row.score[0] === 1 ? "—" : row.score.slice(1).join(" / ");
   }
   if (spec.score_format !== "routing") {
@@ -71,11 +83,15 @@ function showAttempts(button, name, spec, rows) {
   explanation.textContent = (scoreDetails[spec.score_format] || "") + limit;
   attempts.replaceChildren();
   const showGap = spec.score_format === "contest";
+  const showModes = spec.score_format === "placement-robust";
+  const showJoined = showModes || spec.score_format === "placement-joined";
   const showScenarios = rows.some(row => Object.keys(row.scenario_ranks || row.scenarios || {}).length);
-  const checkLabel = spec.score_format === "placement" ? "局部核对次数" : "候选复跑次数";
+  const checkLabel = isPlacement(spec) ? "局部核对次数" : "候选复跑次数";
   const headings = ["题目版本", "第几次", "结果", "分数", "用时", checkLabel, "说明"];
   if (showGap) headings.push("比参考多出的代价");
-  if (showScenarios) headings.push(spec.score_format === "placement" ? "各维修情景" : "各工作条件得分");
+  if (showJoined) headings.push(showModes ? "四种条件中最高的连线代价" : "整版官方连线代价");
+  if (showModes) headings.push("各接点条件的整版连线代价");
+  if (showScenarios) headings.push(isPlacement(spec) ? "各维修情景" : "各工作条件得分");
   heading(attempts, headings);
   const body = attempts.createTBody();
   for (const [index, row] of rows.entries()) {
@@ -88,8 +104,17 @@ function showAttempts(button, name, spec, rows) {
       row.reason || "—"
     ];
     if (showGap) values.push(row.reference_gap == null ? "—" : row.reference_gap.toLocaleString("zh-CN"));
+    if (showJoined) values.push(row.joined_wire_score == null ? "—" : row.joined_wire_score.toLocaleString("zh-CN"));
     const target = body.insertRow();
     target.append(...values.map(value => element("td", value)));
+    if (showModes) {
+      const cell = target.insertCell();
+      for (const [mode, label] of Object.entries(placementModes)) {
+        const score = row.joined_mode_scores?.[mode];
+        if (score != null) cell.append(element("small", `${label} ${score.toLocaleString("zh-CN")}`));
+      }
+      if (!cell.firstChild) cell.textContent = "—";
+    }
     if (showScenarios) {
       const cell = target.insertCell();
       const conditions = {
@@ -97,7 +122,7 @@ function showAttempts(button, name, spec, rows) {
         activation_window: "输入时间窗口", compact: "层面积缩小", nominal: "正常工作",
         reset_release: "复位释放", tight_results: "输出时序收紧", late_quantizer: "量化器输入晚到"
       };
-      if (spec.score_format === "placement") {
+      if (isPlacement(spec)) {
         for (const [condition, score] of Object.entries(row.scenario_ranks || {})) {
           const label = condition.replace("scenario-", "情景 ");
           const value = score[0] === 1 ? "不合格" : displayScore({score}, spec);
@@ -142,7 +167,7 @@ function caseScores(cell, name, spec, records) {
     button.setAttribute("aria-label", `${name}，${spec.title}，${setup}，${button.textContent}`);
     button.addEventListener("click", () => showAttempts(button, `${name} · ${setup}`, spec, items));
     group.append(button);
-    if (valid.length && ["routing", "placement"].includes(spec.score_format)) {
+    if (valid.length && (spec.score_format === "routing" || isPlacement(spec))) {
       const metrics = row => spec.score_format === "routing" ? routingScore(row.score) : row.score.slice(1);
       const sorted = valid.map(row => ({row, metrics: metrics(row)})).sort((a, b) =>
         a.metrics[0] - b.metrics[0] || a.metrics[1] - b.metrics[1] || a.metrics[2] - b.metrics[2]
