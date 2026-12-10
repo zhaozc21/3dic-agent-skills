@@ -81,7 +81,7 @@ def practice(case, config, root, submission):
 
 def result_fields(case, result):
     if case.engine == "placement":
-        return (result.get("valid", False), result.get("rank"), result.get("matches_best", False),
+        return (result.get("valid", False), result.get("rank"), result.get("full_credit", False),
                 {"reason": result.get("reason"), "scenario_ranks": result.get("scenario_ranks", {})})
     return (result.get("legal", False), result.get("score"), result.get("full_credit", False),
             {key: result.get(key) for key in ("reason", "reference_gap", "cost_change")})

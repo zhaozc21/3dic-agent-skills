@@ -79,7 +79,7 @@ These cases support matched, cross-circuit evaluations under the fixed tool budg
 | **[RTL-3D · TPU 4×4](rtl-3d/tpu-4x4/README.md)** | Choose tier assignments under five timing and area conditions. The package includes the open evaluator and nine model scores. | The published TPU RTL was parameterized as a 4×4 array and implemented for this study. [TaiWei Pin-3D](https://github.com/CODA-Team/TaiWei-Pin-3D) |
 | **[RTL-3D · JPEG](rtl-3d/jpeg/README.md)** | Choose layouts for four timing conditions. The package includes the open evaluator and nine model scores. | [TaiWei Pin-3D](https://github.com/CODA-Team/TaiWei-Pin-3D) |
 | **3D-Flow · Ariane** | Repair standard-cell overlap across a packet of local geometry, site and terminal constraints | [Open3DBench release](https://github.com/lamda-bbo/Open3DBench/tree/e6d23148beed101b7741960f8aa967544259b0df) |
-| **3D-Flow · SweRV** | Evaluate the same repair method on a different released design | [Open3DBench release](https://github.com/lamda-bbo/Open3DBench/tree/e6d23148beed101b7741960f8aa967544259b0df) |
+| **[3D-Flow · SweRV](3d-flow/README.md)** | Evaluate the same repair method on a different released design | [Open3DBench release](https://github.com/lamda-bbo/Open3DBench/tree/e6d23148beed101b7741960f8aa967544259b0df) |
 | **[BTAssign · SweRV](btassign/README.md)** | Reassign bonding sites for 384 selected cross-tier signals within available escape capacity | [Open3DBench](https://github.com/lamda-bbo/Open3DBench) |
 | **[BTAssign · `bp`](btassign/README.md)** | Repeat the terminal assignment task on another circuit with its own routing resources | [Open3DBench](https://github.com/lamda-bbo/Open3DBench) |
 
