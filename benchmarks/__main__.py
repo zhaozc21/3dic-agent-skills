@@ -6,7 +6,10 @@ from pathlib import Path
 import subprocess
 import sys
 
-from .native import ToolFailure, calibrate_tier, grade_aes, grade_tier, settings, tier_config
+from .native import (
+    ToolFailure, calibrate_tier, check_aes_environment, check_tier_environment,
+    grade_aes, grade_tier, settings, tier_config,
+)
 from .placement_trial import materialize_inputs, practice as practice_layout, prepare_sources, result_fields, run_layout_trial
 from .report import build
 from .tier_trial import run_tier
@@ -20,8 +23,8 @@ def main(argv=None):
     commands.add_parser("list", help="show the case catalog")
     prepare = commands.add_parser("prepare", help="copy a case into a fresh trial directory")
     prepare.add_argument("case")
-    prepare.add_argument("--config", type=Path)
     prepare.add_argument("--out", type=Path, required=True)
+    prepare.add_argument("--config", type=Path, help="also check the host's EDA configuration")
     run = commands.add_parser("run", help="time one Agent and serve native tool feedback")
     run.add_argument("case")
     run.add_argument("--agent", choices=("codex", "manual"), default="codex")
@@ -63,6 +66,9 @@ def main(argv=None):
         if case.engine == "placement":
             materialize = lambda path: materialize_inputs(case, config, path)
         if args.action == "prepare":
+            check = {"aes": check_aes_environment, "tier": check_tier_environment}.get(case.engine)
+            if args.config is not None and check is not None:
+                check(case, config)
             trial = Trial.prepare(args.out, case, materialize)
             trial.verify_inputs()
             print(trial.root)

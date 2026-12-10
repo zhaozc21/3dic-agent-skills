@@ -5,10 +5,14 @@
 Use Python 3.12 or later and run these commands from the repository root.
 `list` shows which cases have a downloadable package and the time allowed
 for each. The [AES-128 guide](aes128/README.md) gives the pinned EDA setup.
+Pass `--config` to `prepare` to check the host's EDA settings before it
+creates the trial. AES-128 checks the source revisions and executable paths.
+RTL-3D checks the OpenROAD and Yosys versions, plus the calibration if
+configured. You can prepare the task files on their own by omitting `--config`.
 
 ```bash
 python3.12 -m benchmarks list
-python3.12 -m benchmarks prepare aes128 --out runs/aes128-trial
+python3.12 -m benchmarks prepare aes128 --config local-config.json --out runs/aes128-trial
 python3.12 -m benchmarks run aes128 --model MODEL --effort high \
   --config local-config.json --out runs/aes128-trial
 ```
@@ -35,7 +39,8 @@ this. The [toolchain guide](aes128/toolchain.md) lists all tool variables.
     "orfs": "/path/to/ORFS-Research",
     "environment": {
       "OPENROAD_EXE": "/path/to/research-openroad",
-      "OPENROAD_CTS_EXE": "/path/to/stock-openroad"
+      "OPENROAD_CTS_EXE": "/path/to/stock-openroad",
+      "HOTSPOT_EXAMPLE": "/path/to/HotSpot/examples/3D_swerv_wrapper"
     }
   }
 }
