@@ -51,6 +51,7 @@ your Agent at the prepared `work/` directory. Add `--agent-name NAME` to label
 its scores. The grader applies the same deadline and tool rules. Save the final
 answer and create the empty file `finish` to end the session before the
 deadline. To score a saved answer without a timer, use `grade`.
+You can pass `work/submission.json` from a timed run directly to `grade`.
 The operator supplies only `work/`, the read-only `inputs/`, and the read-only
 `receipts/` to a timed Agent. Keep the evaluator and its reference results in
 the host environment.
