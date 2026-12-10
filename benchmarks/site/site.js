@@ -14,12 +14,15 @@ const listing = {
 };
 const protocols = {
   "published-aes-v1": "AES-128 原始试验",
+  "btassign-native-v1": "BTAssign 限时评测",
   "suite-timed-v1": "题库限时评测",
   "suite-practice-v1": "本地练习"
 };
 const scoreDetails = {
   routing: "依次比较布线溢出、95% 分位利用率、超出 90% 容量的用量。数值越小越好。",
-  points: "满分 100。分数综合各工作条件下的分层选择和提交的时序证据。"
+  points: "满分 100。分数综合各工作条件下的分层选择和提交的时序证据。",
+  placement: "依次比较各情景最大位移合计、总位移、官方连线代价变化。数值越小越好。",
+  contest: "分数为 ICCAD 官方连线代价。数值越小越好。"
 };
 
 function element(tag, value, className) {
@@ -40,6 +43,9 @@ function heading(table, columns) {
 
 function displayScore(row, spec) {
   if (row.score == null) return "—";
+  if (spec.score_format === "placement") {
+    return row.score[0] === 1 ? "—" : row.score.slice(1).join(" / ");
+  }
   if (spec.score_format !== "routing") {
     return Array.isArray(row.score) ? row.score.join(" / ") : String(row.score);
   }
@@ -64,9 +70,12 @@ function showAttempts(button, name, spec, rows) {
   const limit = budget == null ? "" : `每次限时 ${budget} 秒。`;
   explanation.textContent = (scoreDetails[spec.score_format] || "") + limit;
   attempts.replaceChildren();
-  const showScenarios = rows.some(row => Object.keys(row.scenarios || {}).length);
-  const headings = ["题目版本", "第几次", "结果", "分数", "用时", "候选复跑次数", "说明"];
-  if (showScenarios) headings.push("各工作条件得分");
+  const showGap = spec.score_format === "contest";
+  const showScenarios = rows.some(row => Object.keys(row.scenario_ranks || row.scenarios || {}).length);
+  const checkLabel = spec.score_format === "placement" ? "局部核对次数" : "候选复跑次数";
+  const headings = ["题目版本", "第几次", "结果", "分数", "用时", checkLabel, "说明"];
+  if (showGap) headings.push("比参考多出的代价");
+  if (showScenarios) headings.push(spec.score_format === "placement" ? "各维修情景" : "各工作条件得分");
   heading(attempts, headings);
   const body = attempts.createTBody();
   for (const [index, row] of rows.entries()) {
@@ -75,9 +84,10 @@ function showAttempts(button, name, spec, rows) {
       row.case_version, row.attempt ?? index + 1,
       row.full_credit ? "满分" : statuses[row.status],
       displayScore(row, spec), seconds == null ? "—" : `${seconds.toFixed(1)} 秒`,
-      row.native_replay_count ?? "—",
+      (row.feedback_calls ?? row.native_replay_count) ?? "—",
       row.reason || "—"
     ];
+    if (showGap) values.push(row.reference_gap == null ? "—" : row.reference_gap.toLocaleString("zh-CN"));
     const target = body.insertRow();
     target.append(...values.map(value => element("td", value)));
     if (showScenarios) {
@@ -87,8 +97,16 @@ function showAttempts(button, name, spec, rows) {
         activation_window: "输入时间窗口", compact: "层面积缩小", nominal: "正常工作",
         reset_release: "复位释放", tight_results: "输出时序收紧", late_quantizer: "量化器输入晚到"
       };
-      for (const [condition, result] of Object.entries(row.scenarios || {})) {
-        cell.append(element("small", `${conditions[condition] || condition} ${result.score}`));
+      if (spec.score_format === "placement") {
+        for (const [condition, score] of Object.entries(row.scenario_ranks || {})) {
+          const label = condition.replace("scenario-", "情景 ");
+          const value = score[0] === 1 ? "不合格" : displayScore({score}, spec);
+          cell.append(element("small", `${label} ${value}`));
+        }
+      } else {
+        for (const [condition, result] of Object.entries(row.scenarios || {})) {
+          cell.append(element("small", `${conditions[condition] || condition} ${result.score}`));
+        }
       }
       if (!cell.firstChild) cell.textContent = "—";
     }
@@ -124,14 +142,18 @@ function caseScores(cell, name, spec, records) {
     button.setAttribute("aria-label", `${name}，${spec.title}，${setup}，${button.textContent}`);
     button.addEventListener("click", () => showAttempts(button, `${name} · ${setup}`, spec, items));
     group.append(button);
-    if (valid.length && spec.score_format === "routing") {
-      const sorted = valid.map(row => ({row, metrics: routingScore(row.score)})).sort((a, b) =>
+    if (valid.length && ["routing", "placement"].includes(spec.score_format)) {
+      const metrics = row => spec.score_format === "routing" ? routingScore(row.score) : row.score.slice(1);
+      const sorted = valid.map(row => ({row, metrics: metrics(row)})).sort((a, b) =>
         a.metrics[0] - b.metrics[0] || a.metrics[1] - b.metrics[1] || a.metrics[2] - b.metrics[2]
       );
       group.append(element("small", `最好结果 ${displayScore(sorted[0].row, spec)}`));
     }
     if (valid.length && spec.score_format === "points") {
       group.append(element("small", `最高 ${Math.max(...valid.map(row => row.score))} / 100`));
+    }
+    if (valid.length && spec.score_format === "contest") {
+      group.append(element("small", `最低代价 ${Math.min(...valid.map(row => row.score)).toLocaleString("zh-CN")}`));
     }
     cell.append(group);
   }

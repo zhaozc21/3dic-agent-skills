@@ -73,7 +73,7 @@ These cases support matched, cross-circuit evaluations under the fixed tool budg
 | **[RTL-3D · JPEG](rtl-3d/jpeg/README.md)** | Choose layouts for four timing conditions. The package includes the open evaluator and nine model scores. | [TaiWei Pin-3D](https://github.com/CODA-Team/TaiWei-Pin-3D) |
 | **3D-Flow · Ariane** | Repair standard-cell overlap across a packet of local geometry, site and terminal constraints | [Open3DBench release](https://github.com/lamda-bbo/Open3DBench/tree/e6d23148beed101b7741960f8aa967544259b0df) |
 | **3D-Flow · SweRV** | Evaluate the same repair method on a different released design | [Open3DBench release](https://github.com/lamda-bbo/Open3DBench/tree/e6d23148beed101b7741960f8aa967544259b0df) |
-| **BTAssign · SweRV** | Reassign bonding sites for 384 selected cross-tier signals within available escape capacity | [Open3DBench](https://github.com/lamda-bbo/Open3DBench) |
-| **BTAssign · `bp`** | Repeat the terminal assignment task on another circuit with its own routing resources | [Open3DBench](https://github.com/lamda-bbo/Open3DBench) |
+| **[BTAssign · SweRV](btassign/README.md)** | Reassign bonding sites for 384 selected cross-tier signals within available escape capacity | [Open3DBench](https://github.com/lamda-bbo/Open3DBench) |
+| **[BTAssign · `bp`](btassign/README.md)** | Repeat the terminal assignment task on another circuit with its own routing resources | [Open3DBench](https://github.com/lamda-bbo/Open3DBench) |
 
 For a derivative task, record the upstream revision, changed constraints, design and routing checkpoints, tool versions, native checks and scoring rule. The source links identify the upstream inputs. The derived tasks require project-specific candidate layouts and reference data. [Evaluation protocol](../docs/evaluation.md) · [ICCAD 2023 B official materials](https://www.iccad-contest.org/2023/Problems.html)
