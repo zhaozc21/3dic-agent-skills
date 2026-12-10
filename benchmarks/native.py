@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from .workspace import file_hash, read_json
+from .workspace import ROOT, file_hash, read_json
 
 
 class ToolFailure(RuntimeError):
@@ -71,7 +71,8 @@ def tier_config(config, *keys):
 
 
 def tier_arguments(case, command):
-    return [sys.executable, "-B", str(case.directory / "evaluate.py"), command]
+    evaluator = ROOT / "rtl-3d/tpu-4x4/evaluate.py"
+    return [sys.executable, "-B", str(evaluator), "--case-root", str(case.directory), command]
 
 
 def calibrate_tier(case, config, out, workers):

@@ -1,0 +1,44 @@
+{
+  "nominal": {
+    "native_mode": "nominal",
+    "reference": "T01",
+    "max_tier_area_um2": 50300,
+    "max_cut_nets": 1020,
+    "same_hold_conditions": [
+      "nominal"
+    ]
+  },
+  "reset_release": {
+    "native_mode": "reset_release",
+    "reference": "T01",
+    "max_tier_area_um2": 50300,
+    "max_cut_nets": 1020,
+    "same_hold_conditions": [
+      "reset_release",
+      "tight_results",
+      "late_quantizer"
+    ]
+  },
+  "tight_results": {
+    "native_mode": "tight_results",
+    "reference": "T01",
+    "max_tier_area_um2": 50300,
+    "max_cut_nets": 1020,
+    "same_hold_conditions": [
+      "reset_release",
+      "tight_results",
+      "late_quantizer"
+    ]
+  },
+  "late_quantizer": {
+    "native_mode": "late_quantizer",
+    "reference": "T01",
+    "max_tier_area_um2": 50300,
+    "max_cut_nets": 1020,
+    "same_hold_conditions": [
+      "reset_release",
+      "tight_results",
+      "late_quantizer"
+    ]
+  }
+}
