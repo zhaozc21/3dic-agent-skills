@@ -149,9 +149,11 @@ def assess(case, moves):
         affected_cost += net_cost(points, terminals.get(name), case["terminal_cost"])
     cost, new_terminals = assign_new_terminals(new_nets, case["free_terminals"], case["terminal_cost"])
     terminals.update(new_terminals)
-    delta = affected_cost + cost - case["original_affected_cost"]
+    total_cost = affected_cost + cost
+    original_cost = case["original_affected_cost"]
+    limit = case.get("max_affected_cost", original_cost)
     return {
-        "legal": True, "within_cost": delta <= 0, "cost_delta": delta,
+        "legal": True, "within_cost": total_cost <= limit, "cost_delta": total_cost - original_cost,
         "max_move": max(distances, default=0), "total_move": sum(distances), "crosses": crosses,
         "hbt_delta": len(terminals) - sum(n["terminal"] is not None for n in case["nets"].values()),
         "terminals": terminals, "placements": placements,

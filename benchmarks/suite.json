@@ -36,9 +36,12 @@
     "3d-flow-ariane": {
       "title": "3D-Flow · Ariane",
       "stage": "后端物理实现",
-      "status": "catalog",
+      "directory": "3d-flow/ariane",
+      "engine": "placement",
+      "version": "13-two-tier-refined",
+      "status": "available",
       "budget_seconds": 300,
-      "score_format": "placement"
+      "score_format": "placement-robust"
     },
     "3d-flow-swerv": {
       "title": "3D-Flow · SweRV",
