@@ -1,0 +1,61 @@
+{
+  "runs": [
+    {
+      "model": "gpt-6.2-astra",
+      "legal": true,
+      "score": "0,16/21,7312",
+      "elapsed_seconds": 5597.0
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "legal": true,
+      "score": "0,4/5,8230",
+      "elapsed_seconds": 5552.853
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "legal": true,
+      "score": "0,4/5,8230",
+      "elapsed_seconds": 5595.534
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "legal": true,
+      "score": "0,4/5,8230",
+      "elapsed_seconds": 5590.31
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "legal": true,
+      "score": "0,4/5,8230",
+      "elapsed_seconds": 5577.739
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "legal": true,
+      "score": "0,16/21,7260",
+      "elapsed_seconds": 5564.391
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "legal": false,
+      "score": null,
+      "elapsed_seconds": 5607.409
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "legal": true,
+      "score": "0,4/5,8230",
+      "elapsed_seconds": 5598.365
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "legal": true,
+      "score": "0,4/5,8230",
+      "elapsed_seconds": 5605.91
+    }
+  ],
+  "legal": 8,
+  "full_credit": 0,
+  "budget_seconds": 5607
+}

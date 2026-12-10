@@ -1,0 +1,14 @@
+PARTITION SWEEP @ 2026-12-08 17:31:03
+floorplan_def=./results/nangate45_3D/aes/baseline/2_2_floorplan_io.def
+mode=BB_SWEEP N=2 seed=1 timing_aware=true
+target_cut=16119 tol=0
+target_balance=0.48 0.52
+mode_b_pin_partition=0
+solve_time_pin_constraints=disabled
+pin_handling=evaluation_only
+PAR_SCALE_FACTOR(center)=0.48 0.52
+UB fixed = 1.000000
+delta_scan=[0.01..0.06] points={0.490000 0.510000}(d=0.010000), {0.540000 0.460000}(d=0.060000)
+selection_policy=prefer_feasible_then_target_balance_err_then_cut_then_ub
+pin_cut_policy=mode_a_use_larger_realized_partition
+

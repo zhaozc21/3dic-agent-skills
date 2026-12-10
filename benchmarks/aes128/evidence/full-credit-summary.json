@@ -1,0 +1,39 @@
+{
+  "legal": true,
+  "violations": [],
+  "clock_ns": 0.87,
+  "timing_ns": {
+    "setup_wns": 0.004620859,
+    "setup_tns": 0.0,
+    "hold_wns": 0.007683021,
+    "hold_tns": 0.0
+  },
+  "drc_count": 0,
+  "cross_tier_nets": 324,
+  "unique_hbt_sites": 324,
+  "global_route_initial_total_overflow": 0,
+  "vcd_annotated_pins": 57520,
+  "vcd_unannotated_pins": 0,
+  "gate_workload_thermal": {
+    "scenario": "AES-128 two-vector gate-level activity, 0.87 ns clock",
+    "ambient_k": 318.15,
+    "model": "Open3DBench research stack and cooling assumptions",
+    "die_size_m": [
+      0.00012375499999999997,
+      0.00012375499999999997
+    ],
+    "power_input_instances": 18168,
+    "native_total_w": 0.05559419468,
+    "mapped_instance_total_w": 0.05559427627385081,
+    "mapped_minus_native_w": 8.159385080780401e-08,
+    "tier_power_w": {
+      "bottom": 0.03160605159736758,
+      "upper": 0.023988224676483226
+    },
+    "tier_peak_k": {
+      "bottom": 358.64,
+      "upper": 343.64
+    },
+    "peak_k": 358.64
+  }
+}

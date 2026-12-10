@@ -1,0 +1,5 @@
+tier	instance	master	dx_dbu	dy_dbu
+bottom	sa20_sub__7____SPLITBUF__DST_bottom	BUF_X4_bottom	0	0
+bottom	_11058___BRANCH_bottom_destination__PIN3D_LTREE_bottom_L1_B0	BUF_X4_bottom	0	0
+bottom	_11058___BRANCH_bottom_destination__PIN3D_LTREE_bottom_L1_B1	BUF_X4_bottom	0	0
+bottom	_11058___BRANCH_bottom_destination__PIN3D_LTREE_bottom_L1_B2	BUF_X4_bottom	0	0

@@ -1,0 +1,67 @@
+{
+  "upper": {
+    "policy": {
+      "partition": "relaxed",
+      "protect_split_inputs": "1",
+      "target_balance": "0.48 0.52"
+    },
+    "bottom": {
+      "b00": "choices/upper/bottom/b00.tsv",
+      "default": null,
+      "b02": "choices/upper/bottom/b02.tsv",
+      "b03": "choices/upper/bottom/b03.tsv",
+      "b04": "choices/upper/bottom/b04.tsv",
+      "b05": "choices/upper/bottom/b05.tsv",
+      "b06": "choices/upper/bottom/b06.tsv",
+      "b07": "choices/upper/bottom/b07.tsv",
+      "b08": "choices/upper/bottom/b08.tsv",
+      "b09": "choices/upper/bottom/b09.tsv"
+    },
+    "upper": {
+      "u00": "choices/upper/upper/u00.tsv",
+      "u01": "choices/upper/upper/u01.tsv",
+      "u02": "choices/upper/upper/u02.tsv",
+      "u03": "choices/upper/upper/u03.tsv",
+      "u04": "choices/upper/upper/u04.tsv",
+      "u05": "choices/upper/upper/u05.tsv",
+      "u06": "choices/upper/upper/u06.tsv",
+      "u07": "choices/upper/upper/u07.tsv",
+      "u08": "choices/upper/upper/u08.tsv",
+      "u09": "choices/upper/upper/u09.tsv"
+    },
+    "contacts": {
+      "default": null,
+      "c01": "choices/upper/contacts/c01.tsv",
+      "c02": "choices/upper/contacts/c02.tsv",
+      "c03": "choices/upper/contacts/c03.tsv",
+      "c04": "choices/upper/contacts/c04.tsv",
+      "c05": "choices/upper/contacts/c05.tsv",
+      "c06": "choices/upper/contacts/c06.tsv",
+      "c07": "choices/upper/contacts/c07.tsv",
+      "c08": "choices/upper/contacts/c08.tsv",
+      "c09": "choices/upper/contacts/c09.tsv",
+      "c10": "choices/upper/contacts/c10.tsv",
+      "c11": "choices/upper/contacts/c11.tsv",
+      "c12": "choices/upper/contacts/c12.tsv"
+    }
+  },
+  "equal": {
+    "policy": {
+      "partition": "best"
+    },
+    "bottom": {
+      "b00": "choices/equal/bottom/b00.tsv",
+      "b01": "choices/equal/bottom/b01.tsv",
+      "b02": "choices/equal/bottom/b02.tsv"
+    },
+    "upper": {
+      "u00": "choices/equal/upper/u00.tsv",
+      "u01": "choices/equal/upper/u01.tsv",
+      "u02": "choices/equal/upper/u02.tsv"
+    },
+    "contacts": {
+      "c00": "choices/equal/contacts/c00.tsv",
+      "c01": "choices/equal/contacts/c01.tsv"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+model,legal,score,elapsed_seconds
+gpt-6.2-astra,True,"0,16/21,7312",5597.0
+gpt-6.2-astra,True,"0,4/5,8230",5552.853
+gpt-6.2-astra,True,"0,4/5,8230",5595.534
+gpt-6.2-sol,True,"0,4/5,8230",5590.31
+gpt-6.2-sol,True,"0,4/5,8230",5577.739
+gpt-6.2-sol,True,"0,16/21,7260",5564.391
+gpt-6.1-sol,False,,5607.409
+gpt-6.1-sol,True,"0,4/5,8230",5598.365
+gpt-6.1-sol,True,"0,4/5,8230",5605.91

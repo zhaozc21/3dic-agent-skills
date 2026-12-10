@@ -1,0 +1,76 @@
+--- a/scripts_openroad/place_upper.tcl
++++ b/scripts_openroad/place_upper.tcl
+@@ -46,11 +46,34 @@
+ report_mixed_fanout_snapshot $mixed_before_report -label "place_upper before"
+ report_split_structure_snapshot $split_before_report -label "place_upper before"
+ 
+-set global_placement_args "-routability_driven -timing_driven"
++set global_placement_args "-routability_driven"
++if {![info exists ::env(AES_CONGESTION_ONLY)] || $::env(AES_CONGESTION_ONLY) ne "1"} {
++  lappend global_placement_args -timing_driven
++}
++set aes_placement_guard [dict create]
++if {[info exists ::env(AES_PROTECT_GP_SPLIT_INPUTS)] && $::env(AES_PROTECT_GP_SPLIT_INPUTS) eq "1"} {
++  set aes_protected {}
++  foreach net [[ord::get_db_block] getNets] {
++    if {[$net isSpecial] || [$net isDoNotTouch]} {continue}
++    foreach term [$net getITerms] {
++      set inst [$term getInst]
++      if {[$inst isDoNotTouch] && [[$term getMTerm] getIoType] eq "INPUT"
++            && [string match *__SPLITBUF__SRC_* [$inst getName]]} {
++        lappend aes_protected [$net getName]
++        break
++      }
++    }
++  }
++  set aes_placement_guard [_pin3d_begin_bterm_hold_guard $aes_protected]
++}
++
+ log_cmd global_placement -density $place_density \
+     -pad_left $::env(CELL_PAD_IN_SITES_GLOBAL_PLACEMENT) \
+     -pad_right $::env(CELL_PAD_IN_SITES_GLOBAL_PLACEMENT) \
+     {*}$global_placement_args
++if {[dict size $aes_placement_guard]} {
++  _pin3d_end_bterm_hold_guard $aes_placement_guard
++}
+ pin3d_metrics_invalidate_cache
+ report_cross_tier_transition $summary_report $before_report $after_report -label "place_upper"
+ report_mixed_fanout_transition $mixed_summary_report $mixed_before_report $mixed_after_report -label "place_upper"
+--- a/scripts_openroad/place_bottom.tcl
++++ b/scripts_openroad/place_bottom.tcl
+@@ -47,11 +47,34 @@
+ report_mixed_fanout_snapshot $mixed_before_report -label "place_bottom before"
+ report_split_structure_snapshot $split_before_report -label "place_bottom before"
+ 
+-set global_placement_args "-routability_driven -timing_driven"
++set global_placement_args "-routability_driven"
++if {![info exists ::env(AES_CONGESTION_ONLY)] || $::env(AES_CONGESTION_ONLY) ne "1"} {
++  lappend global_placement_args -timing_driven
++}
++set aes_placement_guard [dict create]
++if {[info exists ::env(AES_PROTECT_GP_SPLIT_INPUTS)] && $::env(AES_PROTECT_GP_SPLIT_INPUTS) eq "1"} {
++  set aes_protected {}
++  foreach net [[ord::get_db_block] getNets] {
++    if {[$net isSpecial] || [$net isDoNotTouch]} {continue}
++    foreach term [$net getITerms] {
++      set inst [$term getInst]
++      if {[$inst isDoNotTouch] && [[$term getMTerm] getIoType] eq "INPUT"
++            && [string match *__SPLITBUF__SRC_* [$inst getName]]} {
++        lappend aes_protected [$net getName]
++        break
++      }
++    }
++  }
++  set aes_placement_guard [_pin3d_begin_bterm_hold_guard $aes_protected]
++}
++
+ log_cmd global_placement -density $place_density \
+     -pad_left $::env(CELL_PAD_IN_SITES_GLOBAL_PLACEMENT) \
+     -pad_right $::env(CELL_PAD_IN_SITES_GLOBAL_PLACEMENT) \
+     {*}$global_placement_args
++if {[dict size $aes_placement_guard]} {
++  _pin3d_end_bterm_hold_guard $aes_placement_guard
++}
+ pin3d_metrics_invalidate_cache
+ report_cross_tier_transition $summary_report $before_report $after_report -label "place_bottom"
+ report_mixed_fanout_transition $mixed_summary_report $mixed_before_report $mixed_after_report -label "place_bottom"
