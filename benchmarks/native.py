@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 from .workspace import ROOT, file_hash, read_json
 
@@ -90,6 +91,20 @@ def check_aes_environment(case, config):
         ["bash", case.directory / "run_to_cts.sh", "--check-inputs", taiwei, orfs],
         env=environment, check=True, timeout=15,
     )
+    if shutil.which("rg", path=environment.get("PATH")) is None:
+        raise ValueError("Install ripgrep (rg) and include it in the AES tool PATH")
+    with TemporaryDirectory(prefix="3dic-aes-simulator-") as scratch:
+        source = Path(scratch) / "check_simulator.sv"
+        source.write_text("module check_simulator; initial begin #1; $finish; end endmodule\n")
+        compiler_check = subprocess.run(
+            [environment.get("VERILATOR_EXE", "verilator"), "--binary", "--timing",
+             "--top-module", "check_simulator", "-j", "2", "-CFLAGS", "-std=c++20", source],
+            cwd=scratch, env=environment, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True, timeout=60,
+        )
+        if compiler_check.returncode != 0:
+            detail = "\n".join(compiler_check.stdout.splitlines()[-16:])
+            raise ValueError(f"Verilator could not build a C++20 simulation. Check the compiler in the AES tool PATH.\n{detail}")
 
 
 def tier_config(config, *keys):
