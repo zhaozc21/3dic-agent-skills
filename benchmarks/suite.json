@@ -43,7 +43,10 @@
     "3d-flow-swerv": {
       "title": "3D-Flow · SweRV",
       "stage": "后端物理实现",
-      "status": "catalog",
+      "directory": "3d-flow/swerv",
+      "engine": "placement",
+      "version": "6",
+      "status": "available",
       "budget_seconds": 300,
       "score_format": "placement"
     },

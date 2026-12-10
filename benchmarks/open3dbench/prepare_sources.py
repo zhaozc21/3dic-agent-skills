@@ -87,7 +87,13 @@ def main():
         raise ValueError("The source archive or official evaluator differs from the frozen copy")
     output = args.out.resolve()
     output.mkdir(parents=True)
-    names = ("ariane", "swerv") if args.group == "placement" else ("swerv", "bp")
+    if args.group == "placement":
+        names = tuple(name for name in ("ariane", "swerv")
+                      if (PACKAGE / name / "judge.json").is_file())
+        if not names:
+            raise ValueError("No placement benchmark packages are installed")
+    else:
+        names = ("swerv", "bp")
     selected = {name: SOURCES[name] for name in names}
     extract(args.archive, output, selected)
     checks = {}
