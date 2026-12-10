@@ -1,0 +1,20 @@
+--- a/scripts_openroad/floorplan_3d.tcl
++++ b/scripts_openroad/floorplan_3d.tcl
+@@ -114,6 +114,17 @@
+   set core_ux [expr {$mL + $CORE_W}]
+   set core_uy [expr {$mB + $CORE_H}]
+ 
++  if {[info exists ::env(AES_FIXED_DIE_SIZE_UM)]} {
++    set side $::env(AES_FIXED_DIE_SIZE_UM)
++    if {![string is double -strict $side] || $side <= $mL + $mR || $side <= $mB + $mT} {
++      error "Invalid fixed AES stack footprint"
++    }
++    set die_ux $side
++    set die_uy $side
++    set core_ux [expr {$side - $mR}]
++    set core_uy [expr {$side - $mT}]
++  }
++
+   puts [format "INFO: DIE_AREA  = {%.6f %.6f %.6f %.6f}" $die_lx $die_ly $die_ux $die_uy]
+   puts [format "INFO: CORE_AREA = {%.6f %.6f %.6f %.6f}" $core_lx $core_ly $core_ux $core_uy]
+ 

@@ -1,5 +1,11 @@
 # Benchmark catalog
 
+## Full-flow benchmark
+
+[AES-128 F2F](aes128/README.md) bundles the task inputs, pinned tools, native evaluator and score report. It starts from public RTL and runs through two-tier layout, bonding, timing, and thermal analysis. Three models made three attempts each without Skills. Eight submitted legal designs on time and none reached full credit.
+
+## Stage-specific cases
+
 These cases support matched, cross-circuit evaluations under the fixed tool budgets in the [evaluation notes](../docs/evaluation.md).
 
 | Method and circuit | Task | Upstream material |

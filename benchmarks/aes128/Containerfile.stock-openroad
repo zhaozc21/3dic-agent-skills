@@ -1,0 +1,8 @@
+FROM docker.io/openroad/flow-ubuntu22.04-dev@sha256:c40296c0ca1ce05241c10f09263571524c1cb65f3908ae73d37e38c16f2c9c33
+USER 0
+COPY openroad.deb /tmp/aes-openroad.deb
+RUN printf '%s  %s\n' 1fe0e084dfc67a807f31a67a8f941e8d6dc4c3242cae0bdb0a67e1dae6f1c4a6 /tmp/aes-openroad.deb | sha256sum -c && \
+    sed -i 's|http://|https://|g' /etc/apt/sources.list && \
+    apt-get update && \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /tmp/aes-openroad.deb && \
+    /usr/bin/openroad -version

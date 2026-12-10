@@ -1,0 +1,5 @@
+{
+  "partition": "best",
+  "cells": "inputs/reference/cells.tsv",
+  "bonds": "inputs/reference/bonds.tsv"
+}

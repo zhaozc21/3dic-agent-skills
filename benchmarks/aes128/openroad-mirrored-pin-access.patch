@@ -1,0 +1,87 @@
+diff --git a/src/drt/src/pa/FlexPA_acc_pattern.cpp b/src/drt/src/pa/FlexPA_acc_pattern.cpp
+index b102622..9470dc4 100644
+--- a/src/drt/src/pa/FlexPA_acc_pattern.cpp
++++ b/src/drt/src/pa/FlexPA_acc_pattern.cpp
+@@ -461,7 +461,8 @@ int FlexPA::getEdgeCost(
+     const auto pa_1 = pin_1->getPinAccess(pin_access_idx);
+     const frAccessPoint* ap_1 = pa_1->getAccessPoint(prev_acc_point_idx);
+     std::unique_ptr<frVia> via1;
+-    if (ap_1->hasAccess(frDirEnum::U)) {
++    if (ap_1->hasAccess(frDirEnum::U)
++        || ap_1->hasAccess(frDirEnum::D)) {
+       odb::Point pt1(ap_1->getPoint());
+       xform.apply(pt1);
+       via1 = std::make_unique<frVia>(ap_1->getViaDef(), pt1);
+@@ -477,7 +478,8 @@ int FlexPA::getEdgeCost(
+     const auto pa_2 = pin_2->getPinAccess(pin_access_idx);
+     const frAccessPoint* ap_2 = pa_2->getAccessPoint(curr_acc_point_idx);
+     std::unique_ptr<frVia> via2;
+-    if (ap_2->hasAccess(frDirEnum::U)) {
++    if (ap_2->hasAccess(frDirEnum::U)
++        || ap_2->hasAccess(frDirEnum::D)) {
+       odb::Point pt2(ap_2->getPoint());
+       xform.apply(pt2);
+       via2 = std::make_unique<frVia>(ap_2->getViaDef(), pt2);
+@@ -504,7 +506,8 @@ int FlexPA::getEdgeCost(
+           const frAccessPoint* ap_3
+               = pa_3->getAccessPoint(prev_prev_acc_point_idx);
+           std::unique_ptr<frVia> via3;
+-          if (ap_3->hasAccess(frDirEnum::U)) {
++          if (ap_3->hasAccess(frDirEnum::U)
++        || ap_3->hasAccess(frDirEnum::D)) {
+             odb::Point pt3(ap_3->getPoint());
+             xform.apply(pt3);
+             via3 = std::make_unique<frVia>(ap_3->getViaDef(), pt3);
+@@ -617,7 +620,8 @@ bool FlexPA::genPatternsCommit(
+ 
+     // add objs
+     std::unique_ptr<frVia> via;
+-    if (access_point->hasAccess(frDirEnum::U)) {
++    if (access_point->hasAccess(frDirEnum::U)
++        || access_point->hasAccess(frDirEnum::D)) {
+       via = std::make_unique<frVia>(access_point->getViaDef());
+       auto rvia = via.get();
+       temp_vias.push_back(std::move(via));
+diff --git a/src/drt/src/pa/FlexPA_acc_point.cpp b/src/drt/src/pa/FlexPA_acc_point.cpp
+index d146df9..c64e4ad 100644
+--- a/src/drt/src/pa/FlexPA_acc_point.cpp
++++ b/src/drt/src/pa/FlexPA_acc_point.cpp
+@@ -803,7 +803,9 @@ frCoord FlexPA::viaMaxExt(frInstTerm* inst_term,
+   const auto layer_num = ap->getLayerNum();
+   auto via = std::make_unique<frVia>(via_def);
+   via->setOrigin(begin_point);
+-  const odb::Rect box = via->getLayer1BBox();
++  const odb::Rect box = via_def->getLayer1Num() == layer_num
++                            ? via->getLayer1BBox()
++                            : via->getLayer2BBox();
+ 
+   // check if ap is on the left/right boundary of the cell
+   odb::Rect boundary_bbox;
+@@ -905,8 +907,11 @@ void FlexPA::filterViaAccess(
+     // UP Vias
+     collect_vias(layer_num + 1, max_num_via_trial);
+ 
+-    // DOWN Vias
+-    if (isIOTerm(inst_term)) {
++    // The upper die's standard-cell pin metal is at the top of the
++    // face-to-face technology stack. Its escape via lands on the layer below.
++    const bool mirrored_cell_pin = isStdCellTerm(inst_term)
++                                   && getTech()->getLayer(layer_num)->getName() == "M1_m";
++    if (isIOTerm(inst_term) || mirrored_cell_pin) {
+       collect_vias(layer_num - 1, max_num_via_trial);
+     }
+   }
+diff --git a/src/drt/src/pa/FlexPA_row_pattern.cpp b/src/drt/src/pa/FlexPA_row_pattern.cpp
+index 351357f..6258f10 100644
+--- a/src/drt/src/pa/FlexPA_row_pattern.cpp
++++ b/src/drt/src/pa/FlexPA_row_pattern.cpp
+@@ -510,7 +510,8 @@ void FlexPA::addAccessPatternObj(
+         access_point_idx++;
+         continue;
+       }
+-      if (access_point->hasAccess(frDirEnum::U)) {
++      if (access_point->hasAccess(frDirEnum::U)
++        || access_point->hasAccess(frDirEnum::D)) {
+         odb::Point pt(access_point->getPoint());
+         xform.apply(pt);
+         auto via = std::make_unique<frVia>(access_point->getViaDef(), pt);

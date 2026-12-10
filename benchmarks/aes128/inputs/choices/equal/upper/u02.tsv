@@ -1,0 +1,5 @@
+tier	instance	master	dx_dbu	dy_dbu
+upper	sa20_sub__7____SPLITBUF__SRC_upper	BUF_X2_upper	0	0
+upper	place2806	BUF_X4_upper	0	0
+upper	_24442_	AOI21_X2_upper	0	0
+upper	_24467_	NAND2_X2_upper	0	0

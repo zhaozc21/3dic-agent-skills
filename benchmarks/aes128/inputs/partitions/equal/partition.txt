@@ -1,0 +1,13 @@
+PARTITION SWEEP @ 2026-12-08 16:54:00
+floorplan_def=./results/nangate45_3D/aes/baseline/2_2_floorplan_io.def
+mode=UB_SWEEP N=2 seed=1 timing_aware=true
+target_cut=16119 tol=0
+target_balance=0.500000 0.500000
+mode_b_pin_partition=0
+solve_time_pin_constraints=disabled
+pin_handling=evaluation_only
+UB scan lo=1.000000 hi=1.500000 points=1.000000,1.500000
+base_balance fixed = {0.5 0.5}
+selection_policy=prefer_feasible_then_cut_then_ub
+pin_cut_policy=mode_b_fixed_partition_0
+

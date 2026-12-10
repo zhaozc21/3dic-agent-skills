@@ -1,0 +1,50 @@
+diff --git a/src/grt/src/GlobalRouter.cpp b/src/grt/src/GlobalRouter.cpp
+index 9731b6c..bae1ef6 100644
+--- a/src/grt/src/GlobalRouter.cpp
++++ b/src/grt/src/GlobalRouter.cpp
+@@ -7,6 +7,7 @@
+ #include <chrono>
+ #include <cmath>
+ #include <cstdint>
++#include <cstdlib>
+ #include <cstring>
+ #include <fstream>
+ #include <functional>
+@@ -5457,6 +5458,37 @@ void GlobalRouter::reportResources()
+ void GlobalRouter::reportCongestion()
+ {
+   fastroute_->computeCongestionInformation();
++  const char* edge_file = std::getenv("AES_GRT_NATIVE_EDGES");
++  if (edge_file != nullptr && edge_file[0] != '\0') {
++    std::ofstream output(edge_file);
++    output << "layer\tdirection\tx_dbu\ty_dbu\tstep_dbu\tcapacity\tusage\n";
++    const auto& horizontal = fastroute_->getHorizontalEdges3D();
++    const auto& vertical = fastroute_->getVerticalEdges3D();
++    const int step = grid_->getTileSize();
++    for (int layer = 0; layer < grid_->getNumLayers(); ++layer) {
++      auto* tech_layer = routing_layers_.at(layer + 1);
++      for (int y = 0; y < grid_->getYGrids(); ++y) {
++        for (int x = 0; x < grid_->getXGrids(); ++x) {
++          const int db_x = grid_->getXMin() + x * step;
++          const int db_y = grid_->getYMin() + y * step;
++          if (x + 1 < grid_->getXGrids()) {
++            const auto& edge = horizontal[layer][y][x];
++            output << tech_layer->getName() << "\tH\t" << db_x << '\t' << db_y
++                   << '\t' << step << '\t' << edge.cap << '\t' << edge.usage << '\n';
++          }
++          if (y + 1 < grid_->getYGrids()) {
++            const auto& edge = vertical[layer][y][x];
++            output << tech_layer->getName() << "\tV\t" << db_x << '\t' << db_y
++                   << '\t' << step << '\t' << edge.cap << '\t' << edge.usage << '\n';
++          }
++        }
++      }
++    }
++    output.close();
++    if (!output) {
++      logger_->error(GRT, 999, "Cannot write native routing edges to {}.", edge_file);
++    }
++  }
+   const std::vector<int>& resources = fastroute_->getTotalCapacityPerLayer();
+   const std::vector<int>& demands = fastroute_->getTotalUsagePerLayer();
+   const std::vector<int>& overflows = fastroute_->getTotalOverflowPerLayer();

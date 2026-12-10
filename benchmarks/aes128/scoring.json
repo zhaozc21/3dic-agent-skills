@@ -1,0 +1,9 @@
+{
+  "mode": "composition",
+  "metric": "global_route_initial_overflow_then_q95_then_90pct_capacity_excess",
+  "edge_mask_sha256": "d6268599545c82a2ad13a7bed25ea4e30ba5309aca615db4fbec4fe158b209b3",
+  "edge_mask_entries": 30338,
+  "budget_seconds": 5607,
+  "baseline_score": "0,4/5,8230",
+  "best_score": "0,16/21,7251"
+}
