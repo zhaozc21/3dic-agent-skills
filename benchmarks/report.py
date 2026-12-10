@@ -2,8 +2,10 @@
 
 import csv
 import json
+import os
 from pathlib import Path
 import shutil
+from urllib.parse import urlsplit
 
 from .workspace import ROOT, cases, read_json, write_json
 
@@ -62,8 +64,14 @@ def build(out, records=()):
         if row["status"] == "valid" and row.get("score") is None:
             raise ValueError("A valid result needs a score")
     output = out.resolve()
+    source_tree = os.environ.get(
+        "BENCHMARK_SOURCE_TREE", "https://github.com/zhaozc21/3dic-agent-skills/tree/main"
+    ).rstrip("/")
+    source = urlsplit(source_tree)
+    if source.scheme != "https" or not source.hostname or source.username or source.query or source.fragment:
+        raise ValueError("BENCHMARK_SOURCE_TREE must be an HTTPS repository tree URL")
+    data = {"cases": catalog, "runs": results, "source_tree": source_tree}
     output.mkdir(parents=True)
-    data = {"cases": catalog, "runs": results}
     write_json(output / "results.json", data)
     with (output / "results.csv").open("x", newline="", encoding="utf-8-sig") as stream:
         writer = csv.DictWriter(stream, fieldnames=FIELDS, extrasaction="ignore")

@@ -196,7 +196,7 @@ for (const spec of Object.values(data.cases)) {
   const row = element("div", null, "task");
   const title = spec.status === "available" ? element("a", spec.title) : element("strong", spec.title);
   if (title.tagName === "A") {
-    title.href = `https://github.com/zhaozc21/3dic-agent-skills/tree/main/benchmarks/${spec.directory}`;
+    title.href = `${data.source_tree}/benchmarks/${spec.directory}`;
   }
   row.append(title, element("span", spec.stage, "stage muted"),
              element("span", `${listing[spec.status]} · ${(spec.budget_seconds / 60).toFixed(1)} 分钟`));
