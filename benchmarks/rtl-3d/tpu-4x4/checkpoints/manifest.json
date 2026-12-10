@@ -1,0 +1,190 @@
+{
+  "version": "open-1",
+  "openroad": "26Q2-1164-g08f67ee5ec",
+  "yosys": "0.50",
+  "top": "tpu",
+  "lef": [
+    "technology/NangateOpenCellLibrary.tech21.lef",
+    "technology/NangateOpenCellLibrary.macro.mod.bottom.lef",
+    "technology/NangateOpenCellLibrary.macro.mod.upper.lef"
+  ],
+  "liberty": [
+    "technology/NangateOpenCellLibrary_typical.bottom.lib",
+    "technology/NangateOpenCellLibrary_typical.upper.lib"
+  ],
+  "rcx_rules": "technology/NangateOpenCellLibrary.tech.rcx_patterns.rules",
+  "logic_model": "technology/NangateOpenCellLibrary_typical.lib",
+  "seed": "technology/seed.v",
+  "files": {
+    "T01/activation_window.sdc": "1aaf1a9caa1cb5b763138132f37f40955c950960851b821206022a38601cf524",
+    "T01/late_activation.sdc": "0576e0968a537d229334b7dc0d73af585af00a395e4c9fab1620f74267e98869",
+    "T01/nominal.sdc": "c6c559a684088ccd3bf06f11ca1e25e82252e08b720add8d15abde794469266d",
+    "T01/routed.def.gz": "72ba5c95c534b3f4693a378b38a4a97c29207824dfe8f747c8b79f274e39bfb0",
+    "T01/routed.v.gz": "5ac9d23e193c8e9ad0076143956b5cf4aef095f562d868894cd3c8720a0f18ae",
+    "T01/tight_result.sdc": "598e946df24dca51236e3b14d7a00fc0d7d74a1d5edf239b5b4eea0277dc57a2",
+    "T02/activation_window.sdc": "e30ac075564c198a5366b2da1127eaf17b09acdb12a1540fd238fc55f3a0b0b7",
+    "T02/late_activation.sdc": "793f73fa7f72ebb5bc6628331a71b9748ba238fc04fb12e19d8f9b93d0e92ab7",
+    "T02/nominal.sdc": "b37f40a1a88f79547cba2892790790a058475004eb8631b7a858ee1f3bf2d8b4",
+    "T02/routed.def.gz": "73e5f8d08f241a7ca368a2c98da46ef055eca607ed020f7e1230810eeec52de9",
+    "T02/routed.v.gz": "874df1bf7dba694ccf455638ef4daab8957aa8b301265f9d68b228c049d99ea2",
+    "T02/tight_result.sdc": "a972bacc122c5f86030b8bc5a78343d9958515f5ead2fa160054353af3e9fb16",
+    "T03/activation_window.sdc": "13c39962d5be6cbe4ffe4ec342908adb4df54855dce333762091a0452a4e2dc2",
+    "T03/late_activation.sdc": "d26eb62dfe1ad664e4151e820618829f4e216c5369303c10d1514f1faf95f3a2",
+    "T03/nominal.sdc": "9f27076838e9f3e3866f9e3aff1d13e96c0b66e3823dff55215ee4a4db298ab7",
+    "T03/routed.def.gz": "502ccc3deddcd981790e5bcb3ad923c07bd6611c0ebdb2b06b4e08b5835c35f4",
+    "T03/routed.v.gz": "7b916f43304d91cdf377a2997f17258eb19ce7bbf015b2484a6078023bd732ed",
+    "T03/tight_result.sdc": "b03786345d7b13182d974be0bfa4c85fbd6e93380b6781f06f69d4af73786aee",
+    "T04/activation_window.sdc": "8b1f7fc3959b774d45eb6e4b225178f26f94b8b1e531f7bb3fefd9005f12d8eb",
+    "T04/late_activation.sdc": "d66a281de07338d2893306f0d6eaf79083f48e7d69c8c0d83c3bf55c4b068245",
+    "T04/nominal.sdc": "5166cca1250258734a990d2bf48673a5448c0bbd15022a0459f497e7f49a92fe",
+    "T04/routed.def.gz": "731f243c01fffb3a5677fa773595fd2d02a6f2ef59b1ae850c2d138762bd4389",
+    "T04/routed.v.gz": "a66daa40ee3ffc114b5310b3f9a349797f3d379fbc44a078652e07f42d343fd4",
+    "T04/tight_result.sdc": "b1446373f6cd6e908724e10fd24b7f7f11cc880cd387f9eb4ddc11b7bb6b0030",
+    "T05/activation_window.sdc": "01c3d67104511b7d5fd43cbda7288c187893ffe1f315daf345d2f51be2647fe2",
+    "T05/late_activation.sdc": "696e04c4b49e61d1335bf9582c81d1ab437803eecefd8749b365d477e67be65b",
+    "T05/nominal.sdc": "68baf4001f61895c174377fc0d820a52959d88569d69810fdf045fcfa971a449",
+    "T05/routed.def.gz": "1ceeb04f89fea0d8debe1618029aa1edb173a0a31d3a13b2c4869b83552dfaf4",
+    "T05/routed.v.gz": "93016742c1deb92f44adf42a1bd09ebfd133930c583413119e1b18af644b4fdb",
+    "T05/tight_result.sdc": "effc758743789e69b20c76fbcb3080dae387a07cdba25e2c4c94aca50ab889b1",
+    "T06/activation_window.sdc": "1b8d35ae64e5a35718126204b64ae96c56373c0644ce95e062b297a65e8379ee",
+    "T06/late_activation.sdc": "62d278c7c9f51600794e14a06af4284fdcdfe9c077d0c4704708d42fc5b8186e",
+    "T06/nominal.sdc": "5720c924e9ac03eef0a2af2aeea4dc5c3e26c8ad4635328ebf76fd6ec3365e82",
+    "T06/routed.def.gz": "0635ab23719bf331526325073cbc50a15c58aeb60ecc8e54a82ed4204cb866bc",
+    "T06/routed.v.gz": "76201c14b1e78b87e65e7fcf01e0f42dc337cf13910145e71ea12aa4e41ff837",
+    "T06/tight_result.sdc": "c197f03b72007538261a5cffb5081ead1b7613c79483933f614eb79d6e1a7f1d",
+    "T07/activation_window.sdc": "4580e1f9d916b6fd4a8b2cb4133cafab1f480bc9f64abd9953d3a45bbb4c0dad",
+    "T07/late_activation.sdc": "ad254180f0c0bfd9c87e280a29a057ab92061cede4232ec0b5a233ed0d3277cb",
+    "T07/nominal.sdc": "73a1a7d137cbd0e9a0b8771f2f7265ffaa76f3d087097b9fda23625287c407e7",
+    "T07/routed.def.gz": "1e11882668e91dc014a3e77a18c120e172e90d362b44ae42386cbeafc0951bb3",
+    "T07/routed.v.gz": "d0ee5ee5d7c0c8c0800d71e6706398bb428de5f402685217a6115e7d34555bf7",
+    "T07/tight_result.sdc": "9f938fbc0416ce39629de9d1f58082d25da1055bee87ddab4c67771fdd66fe33",
+    "T08/activation_window.sdc": "2606914c162c5434306a1c2e25e4a57df77d7105c9dd01dfaab68a835dd4698b",
+    "T08/late_activation.sdc": "e29723305e748c1640ee5c83ff9b799a34a6b9eb5030f453d5989c40619c28ed",
+    "T08/nominal.sdc": "aa420ee4ed6616736f868d598a7b30030adb32822944e7c517d91d431d7bdbc8",
+    "T08/routed.def.gz": "97720e0223b4635dd70aa45239396eb7262c6f8029049a6b45b53d244678d7fa",
+    "T08/routed.v.gz": "3cae7e4b4768f1819a16d801e7ffb1ca729de421690d069fc1c2da22352c8cf9",
+    "T08/tight_result.sdc": "4163bf4910d39832586548af0f4f4576c7a2fd9cbc3c8aa7419387bde220edfa",
+    "T09/activation_window.sdc": "077da8d9b2b8024ad9a9ebf7c0db13a6b8a63906cc40060c7e0f53433231d869",
+    "T09/late_activation.sdc": "fc045f51048e5bb29f6236c659617874db9039737605789fa89154daeac15ed8",
+    "T09/nominal.sdc": "c3670f6a8ee5d73b2c0ef801ec26507c5f6054251d4d33688feb727283e0cbc6",
+    "T09/routed.def.gz": "6cc0c2e45f7953aede51050b3b7c79f01de83d675f79961e004449f5f1bc24e4",
+    "T09/routed.v.gz": "501f6c94d73c81c9397dabca5f6d654296199363b6e136b2371d0345dfd05c18",
+    "T09/tight_result.sdc": "4cfe6d60ff064ad7fe66ed4e6a9adff5c3cfe8eea7b03adf1d5622ee11f022ab",
+    "T10/activation_window.sdc": "39bd48917d2c2fa722d6cd93e253f945ddcf854e9fa326c6d768bab9d28b83ef",
+    "T10/late_activation.sdc": "547605cf894db0e8d7c8bf47bd805df8acb822b264cdbdf864c35fcdbbe20600",
+    "T10/nominal.sdc": "84de50d7d384e3e6009090452e2a6ba6d16c3679ee625c062d9c3f67a07c7e0c",
+    "T10/routed.def.gz": "12af1c144635f1d345bef928907ed71a9382fd4c3d310374502a1c4fcad70a63",
+    "T10/routed.v.gz": "b47c37632563ff2e797359c869602b9a667c9a1b8abb6b2dc47183d26150731b",
+    "T10/tight_result.sdc": "4274a92e0f74380a435ab9b09b9db24bf568e343d569a3f88e358395ff706caa",
+    "technology/NangateOpenCellLibrary.macro.mod.bottom.lef": "0cfb58815a2943bb0ef8b8abe291e744b5bfa16db86b470b541ed36e86f4ccb3",
+    "technology/NangateOpenCellLibrary.macro.mod.upper.lef": "165a8165604d32f718b55300326ecc3fd5e35defa7bf559df6ea9f05334a0b0a",
+    "technology/NangateOpenCellLibrary.tech.rcx_patterns.rules": "35e8d1b761ebf0b42ead39306500a1e8ba639ebfd994b5860b7e15450ea64dfc",
+    "technology/NangateOpenCellLibrary.tech21.lef": "6be899792c9d9d60679280af49acf1c846fd429297c4052b3058fc5b68b43844",
+    "technology/NangateOpenCellLibrary_typical.bottom.lib": "36d74d8bdbf463906129ea7915146cdc512f02baf501a0f846679bb189019404",
+    "technology/NangateOpenCellLibrary_typical.lib": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "technology/NangateOpenCellLibrary_typical.upper.lib": "119389a4bb47c6f59674178843f40becef4b64722871a51807ccb9e596ffd23a",
+    "technology/seed.v": "84f164ddef94640b63bce46b38d6ba02c0a0a88d4cc84dec8883c3f79b8cd919"
+  },
+  "candidates": {
+    "T01": {
+      "def": "T01/routed.def.gz",
+      "verilog": "T01/routed.v.gz",
+      "constraints": {
+        "nominal": "T01/nominal.sdc",
+        "late_activation": "T01/late_activation.sdc",
+        "tight_result": "T01/tight_result.sdc",
+        "activation_window": "T01/activation_window.sdc"
+      }
+    },
+    "T02": {
+      "def": "T02/routed.def.gz",
+      "verilog": "T02/routed.v.gz",
+      "constraints": {
+        "nominal": "T02/nominal.sdc",
+        "late_activation": "T02/late_activation.sdc",
+        "tight_result": "T02/tight_result.sdc",
+        "activation_window": "T02/activation_window.sdc"
+      }
+    },
+    "T03": {
+      "def": "T03/routed.def.gz",
+      "verilog": "T03/routed.v.gz",
+      "constraints": {
+        "nominal": "T03/nominal.sdc",
+        "late_activation": "T03/late_activation.sdc",
+        "tight_result": "T03/tight_result.sdc",
+        "activation_window": "T03/activation_window.sdc"
+      }
+    },
+    "T04": {
+      "def": "T04/routed.def.gz",
+      "verilog": "T04/routed.v.gz",
+      "constraints": {
+        "nominal": "T04/nominal.sdc",
+        "late_activation": "T04/late_activation.sdc",
+        "tight_result": "T04/tight_result.sdc",
+        "activation_window": "T04/activation_window.sdc"
+      }
+    },
+    "T05": {
+      "def": "T05/routed.def.gz",
+      "verilog": "T05/routed.v.gz",
+      "constraints": {
+        "nominal": "T05/nominal.sdc",
+        "late_activation": "T05/late_activation.sdc",
+        "tight_result": "T05/tight_result.sdc",
+        "activation_window": "T05/activation_window.sdc"
+      }
+    },
+    "T06": {
+      "def": "T06/routed.def.gz",
+      "verilog": "T06/routed.v.gz",
+      "constraints": {
+        "nominal": "T06/nominal.sdc",
+        "late_activation": "T06/late_activation.sdc",
+        "tight_result": "T06/tight_result.sdc",
+        "activation_window": "T06/activation_window.sdc"
+      }
+    },
+    "T07": {
+      "def": "T07/routed.def.gz",
+      "verilog": "T07/routed.v.gz",
+      "constraints": {
+        "nominal": "T07/nominal.sdc",
+        "late_activation": "T07/late_activation.sdc",
+        "tight_result": "T07/tight_result.sdc",
+        "activation_window": "T07/activation_window.sdc"
+      }
+    },
+    "T08": {
+      "def": "T08/routed.def.gz",
+      "verilog": "T08/routed.v.gz",
+      "constraints": {
+        "nominal": "T08/nominal.sdc",
+        "late_activation": "T08/late_activation.sdc",
+        "tight_result": "T08/tight_result.sdc",
+        "activation_window": "T08/activation_window.sdc"
+      }
+    },
+    "T09": {
+      "def": "T09/routed.def.gz",
+      "verilog": "T09/routed.v.gz",
+      "constraints": {
+        "nominal": "T09/nominal.sdc",
+        "late_activation": "T09/late_activation.sdc",
+        "tight_result": "T09/tight_result.sdc",
+        "activation_window": "T09/activation_window.sdc"
+      }
+    },
+    "T10": {
+      "def": "T10/routed.def.gz",
+      "verilog": "T10/routed.v.gz",
+      "constraints": {
+        "nominal": "T10/nominal.sdc",
+        "late_activation": "T10/late_activation.sdc",
+        "tight_result": "T10/tight_result.sdc",
+        "activation_window": "T10/activation_window.sdc"
+      }
+    }
+  }
+}

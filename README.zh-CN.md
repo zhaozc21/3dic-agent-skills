@@ -19,4 +19,12 @@ RTL-3D 的冻结完整包在 TPU 4×4 和 JPEG 上各 **5/5 对提分**，逐对
 
 3D-Flow 在 Ariane 和 SweRV 分别有 **5/5、4/5** 对严格改善。每份题三种模型的九次裸跑均未达到最优参考。 [逐对成绩](docs/3d-flow-evaluation.md)
 
+## 下载题目和自己评测
+
+[AES-128 双层全流程](benchmarks/aes128/README.md)和
+[RTL-3D · TPU 4×4](benchmarks/rtl-3d/tpu-4x4/README.md)都带题目和本地判分程序。
+用统一入口可以自动让 Codex 限时作答，也可以让其他 Agent 提交答案。
+每次的分数、用时和是否通过都能生成网页，并导出 CSV 或 JSON。
+ [评测命令](benchmarks/README.md#run-an-evaluation)
+
 [RTL-3D 原论文](https://www.cse.cuhk.edu.hk/~byu/papers/C345-DAC2026-RTL-3D.pdf) · [BTAssign 原论文](https://www.cse.cuhk.edu.hk/~byu/papers/C202-ISPD2024-BTAssign.pdf) · [3D-Flow 原论文](https://www.cse.cuhk.edu.hk/~byu/papers/C271-DAC2025-3DFlow.pdf)

@@ -1,0 +1,38 @@
+{
+  "T01": {
+    "nominal": {
+      "setup_worst_slack_ps": 352.063596,
+      "hold_worst_slack_ps": 102.079056,
+      "setup_tns_ps": 0.0,
+      "hold_tns_ps": 0.0
+    },
+    "late_activation": {
+      "setup_worst_slack_ps": -214.39229,
+      "hold_worst_slack_ps": 102.079056,
+      "setup_tns_ps": -1737.020254,
+      "hold_tns_ps": 0.0
+    },
+    "tight_result": {
+      "setup_worst_slack_ps": 151.040241,
+      "hold_worst_slack_ps": 102.079056,
+      "setup_tns_ps": 0.0,
+      "hold_tns_ps": 0.0
+    }
+  },
+  "T04": {
+    "activation_window": {
+      "setup_worst_slack_ps": -264.149487,
+      "hold_worst_slack_ps": 5.618575,
+      "setup_tns_ps": -2002.975702,
+      "hold_tns_ps": 0.0
+    }
+  },
+  "T02": {
+    "nominal": {
+      "setup_worst_slack_ps": 327.274114,
+      "hold_worst_slack_ps": 103.004292,
+      "setup_tns_ps": 0.0,
+      "hold_tns_ps": 0.0
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "candidate": "T02",
+  "mode": "nominal",
+  "timing": {
+    "setup_worst_slack_ps": 327.274114,
+    "hold_worst_slack_ps": 103.004292,
+    "setup_tns_ps": 0.0,
+    "hold_tns_ps": 0.0
+  },
+  "physical_rules_ok": true
+}

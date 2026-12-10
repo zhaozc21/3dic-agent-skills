@@ -1,0 +1,59 @@
+{
+  "compute": {
+    "native_mode": "nominal",
+    "reference": "T01",
+    "same_hold_conditions": [
+      "nominal",
+      "late_activation",
+      "tight_result"
+    ],
+    "max_tier_area_um2": 8000,
+    "max_cut_nets": 210
+  },
+  "late_activation": {
+    "native_mode": "late_activation",
+    "reference": "T01",
+    "same_hold_conditions": [
+      "nominal",
+      "late_activation",
+      "tight_result"
+    ],
+    "max_tier_area_um2": 8000,
+    "max_cut_nets": 210
+  },
+  "tight_result": {
+    "native_mode": "tight_result",
+    "reference": "T01",
+    "same_hold_conditions": [
+      "nominal",
+      "late_activation",
+      "tight_result"
+    ],
+    "max_tier_area_um2": 8000,
+    "max_cut_nets": 210
+  },
+  "activation_window": {
+    "native_mode": "activation_window",
+    "reference": "T04",
+    "same_hold_conditions": [
+      "activation_window"
+    ],
+    "max_tier_area_um2": 8000,
+    "max_cut_nets": 210,
+    "hold_floor_ps": 0.0,
+    "hold_requirements": {
+      "activation_window": 0.0
+    }
+  },
+  "compact": {
+    "native_mode": "nominal",
+    "reference": "T02",
+    "same_hold_conditions": [
+      "nominal",
+      "late_activation",
+      "tight_result"
+    ],
+    "max_tier_area_um2": 7660,
+    "max_cut_nets": 210
+  }
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3DIC Benchmark</title>
+  <link rel="stylesheet" href="site.css">
+  <script type="application/json" id="benchmark-data">@@DATA@@</script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="shell header">
+    <strong>3DIC Benchmark</strong>
+    <nav aria-label="页面导航">
+      <a href="#scores">模型成绩</a>
+      <a href="#tasks">题目</a>
+      <a href="https://github.com/zhaozc21/3dic-agent-skills/tree/main/benchmarks">GitHub ↗</a>
+    </nav>
+  </header>
+  <main class="shell">
+    <section id="scores">
+      <div class="section-title">
+        <div>
+          <h1>模型成绩</h1>
+          <p>按题查看每次提交、通过和满分情况。</p>
+        </div>
+        <div class="downloads">
+          <a href="results.csv" download>下载 CSV</a>
+          <a href="results.json" download>下载 JSON</a>
+        </div>
+      </div>
+      <label class="selector">评测记录
+        <select id="mode">
+          <option value="bare">未加载 Skill</option>
+          <option value="skill">加载 Skill</option>
+          <option value="practice">练习</option>
+        </select>
+      </label>
+      <div class="scroll"><table id="matrix"></table></div>
+      <section class="detail" id="detail" aria-live="polite" hidden>
+        <h2 id="detail-title"></h2>
+        <p id="score-explanation"></p>
+        <div class="scroll"><table id="attempts"></table></div>
+      </section>
+    </section>
+    <section id="tasks">
+      <h2>评测题目</h2>
+      <div id="task-list"></div>
+    </section>
+  </main>
+</body>
+</html>

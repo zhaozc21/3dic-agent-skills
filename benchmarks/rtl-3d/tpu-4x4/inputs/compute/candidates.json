@@ -1,0 +1,82 @@
+{
+  "T01": {
+    "assignment": "assignments/T01.txt",
+    "label_area_um2": [
+      7720.384,
+      7234.136
+    ],
+    "cut_nets": 46
+  },
+  "T02": {
+    "assignment": "assignments/T02.txt",
+    "label_area_um2": [
+      7329.63,
+      7624.89
+    ],
+    "cut_nets": 48
+  },
+  "T03": {
+    "assignment": "assignments/T03.txt",
+    "label_area_um2": [
+      7391.076,
+      7563.444
+    ],
+    "cut_nets": 138
+  },
+  "T04": {
+    "assignment": "assignments/T04.txt",
+    "label_area_um2": [
+      7035.168,
+      7919.352
+    ],
+    "cut_nets": 87
+  },
+  "T05": {
+    "assignment": "assignments/T05.txt",
+    "label_area_um2": [
+      7040.754,
+      7913.766
+    ],
+    "cut_nets": 45
+  },
+  "T06": {
+    "assignment": "assignments/T06.txt",
+    "label_area_um2": [
+      7707.616,
+      7246.904
+    ],
+    "cut_nets": 59
+  },
+  "T07": {
+    "assignment": "assignments/T07.txt",
+    "label_area_um2": [
+      7536.312,
+      7418.208
+    ],
+    "cut_nets": 185
+  },
+  "T08": {
+    "assignment": "assignments/T08.txt",
+    "label_area_um2": [
+      7731.556,
+      7222.964
+    ],
+    "cut_nets": 60
+  },
+  "T09": {
+    "assignment": "assignments/T09.txt",
+    "label_area_um2": [
+      7911.106,
+      7043.414
+    ],
+    "cut_nets": 203
+  },
+  "T10": {
+    "assignment": "assignments/T10.txt",
+    "label_area_um2": [
+      7727.034,
+      7227.486
+    ],
+    "cut_nets": 342
+  }
+}

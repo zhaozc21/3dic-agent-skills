@@ -1,0 +1,49 @@
+:root {
+  color-scheme: light dark;
+  --background: #f6f8fb;
+  --surface: #fff;
+  --text: #172437;
+  --muted: #485971;
+  --line: #dfe5ee;
+  --accent: #125754;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #101419;
+    --surface: #161d25;
+    --text: #edf2f8;
+    --muted: #b0bfce;
+    --line: #303d4e;
+    --accent: #8ce6d9;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: var(--background); font: 15px/1.55 system-ui, sans-serif; }
+.shell { width: min(calc(100% - 2rem), 76rem); margin: 0 auto; }
+.header, .section-title, .downloads, nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.header { justify-content: space-between; padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+.section-title { justify-content: space-between; align-items: end; }
+main { padding-block: 2rem 4rem; }
+section + section { margin-top: 2.5rem; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 2rem; line-height: 1.2; margin-bottom: .4rem; }
+h2 { font-size: 1.25rem; margin-bottom: .8rem; }
+p, .muted { color: var(--muted); }
+a { color: var(--accent); }
+.selector { display: inline-flex; align-items: center; gap: .6rem; margin-block: 1rem; }
+select, button { font: inherit; color: inherit; }
+select { padding: .35rem; background: var(--surface); border: 1px solid var(--line); }
+.scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: .55rem; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: .7rem; border-bottom: 1px solid var(--line); text-align: left; }
+thead th { vertical-align: bottom; }
+tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+.matrix-cell { min-width: 8.25rem; }
+th small, td small { display: block; font-weight: normal; }
+.score-group + .score-group { margin-top: .55rem; }
+button.score { background: transparent; border: 0; color: var(--accent); text-align: left; padding: 0; cursor: pointer; }
+button.score[aria-pressed="true"] { text-decoration: underline; }
+.detail { margin-top: 1rem; }
+.detail p { margin-bottom: .65rem; }
+.task { display: grid; grid-template-columns: 1.25fr 1fr auto; gap: .75rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 38rem) { .task { grid-template-columns: 1fr auto; } .task .stage { grid-column: 1; } }
