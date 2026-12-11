@@ -50,4 +50,4 @@ export OPENROAD_CTS_EXE="$run_dir/stock-openroad/run-openroad"
 
 同一源码提交的独立 Bazel 构建使用 Tcl 9.0.2，CTS 产生了不同的摆放和跨层网。源码构建可用 `bazelisk build -c opt //:openroad`。对于嵌入式 Tcl 9，[openroad_launcher.sh](openroad_launcher.sh) 会先初始化用于日志的时区。
 
-`OPENROAD_CTS_EXE` 指向 Stock OpenROAD，`OPENROAD_EXE` 指向此次构建的 Research OpenROAD。`YOSYS_EXE`、`VERILATOR_EXE`、`PYTHON_EXE`、`HOTSPOT_EXE` 和 `HOTSPOT_EXAMPLE` 可带绝对路径。实测使用 Python 3.12.16 和 GCC 14。运行需要 Linux、Bash、Git、GNU time 及支持 C++20 的编译器。用 [run_full_flow.sh](run_full_flow.sh) 在新输出目录启动一次从 RTL 到整栈的运行。
+`OPENROAD_CTS_EXE` 指向 Stock OpenROAD，`OPENROAD_EXE` 指向此次构建的 Research OpenROAD。`YOSYS_EXE`、`VERILATOR_EXE`、`PYTHON_EXE`、`HOTSPOT_EXE` 和 `HOTSPOT_EXAMPLE` 可带绝对路径。实测使用 Python 3.12.16 和 GCC 14。运行需要 Linux、Bash、Git、GNU time、Make、ripgrep（`rg`）及支持 C++20 的编译器。用 `prepare aes128 --config local-config.json` 验证 Verilator 能用当前工具路径编译仿真。如果机器默认的 C++ 编译器版本偏旧，先在 shell 中启用新版编译器，或者在 `aes.environment.PATH` 中将新版工具目录放在前面。用 [run_full_flow.sh](run_full_flow.sh) 在新输出目录启动一次从 RTL 到整栈的运行。

@@ -1,0 +1,11 @@
+{
+  "candidate": "T01",
+  "mode": "tight_result",
+  "timing": {
+    "setup_worst_slack_ps": 151.040241,
+    "hold_worst_slack_ps": 102.079056,
+    "setup_tns_ps": 0.0,
+    "hold_tns_ps": 0.0
+  },
+  "physical_rules_ok": true
+}

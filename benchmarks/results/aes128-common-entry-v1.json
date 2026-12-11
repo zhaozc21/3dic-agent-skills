@@ -1,0 +1,19 @@
+[
+  {
+    "case": "aes128",
+    "case_version": "1",
+    "model": "gpt-6.2-sol",
+    "agent": "Codex",
+    "effort": "high",
+    "attempt": 1,
+    "mode": "bare",
+    "status": "valid",
+    "reason": "提交了通过检查的基线。候选方案在本次评测结束前未完成检查。",
+    "budget_seconds": 5607,
+    "elapsed_seconds": 5577.515,
+    "score": "0,4/5,8230",
+    "full_credit": false,
+    "protocol": "suite-timed-v1",
+    "native_replay_count": 1
+  }
+]

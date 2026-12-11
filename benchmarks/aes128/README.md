@@ -29,6 +29,10 @@ python3.12 evaluate.py --submission submission.json \
 
 The evaluator accepts proposals from any model or agent. The timed model runs reported here used Codex. The command above executes a single replay. The test operator handles model calls, the deadline, and the number of attempts. To regrade artifacts produced by the evaluator, pass `--regrade path/to/replay/implementation` and a new `--out` directory. Grade artifacts from your own replay environment.
 
+The shared `benchmarks grade` command also accepts the timed session's
+`work/submission.json` directly. It repeats the selected baseline or design
+choices and checks the resulting implementation with the native tools.
+
 ## Read the scores
 
 The three numbers are global routing overflow, Q95 edge utilization on the frozen common grid, and routing demand above 90% of edge capacity in tenths of a track. Lower is better. Compare the first number, then the second if tied, then the third. A score counts after the native function, connectivity, layout, timing, and DRC checks pass. The reported temperature comes from an activity-driven research thermal model.

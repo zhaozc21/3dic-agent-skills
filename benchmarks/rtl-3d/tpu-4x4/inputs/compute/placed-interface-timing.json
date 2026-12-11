@@ -1,0 +1,366 @@
+{
+  "3_place": {
+    "T01": {
+      "nominal": {
+        "setup_worst_slack_ps": 262.248665,
+        "hold_worst_slack_ps": 93.993537,
+        "setup_tns_ps": 0.0,
+        "hold_tns_ps": 0.0,
+        "setup_path": {
+          "startpoint": "u_array.g_pe_row[3].g_pe_col[1].u_pe.a_east[7]$_SDFFE_PP0N_/Q",
+          "endpoint": "u_array.g_pe_row[3].g_pe_col[2].u_pe.psum_south[18]$_SDFFE_PP0N_/D",
+          "slack_ps": 262.2
+        },
+        "hold_path": {
+          "startpoint": "g_deskew[1].g_deskewn.dr[0][7]$_SDFFCE_PN0P_/Q",
+          "endpoint": "g_deskew[1].g_deskewn.dr[1][7]$_SDFFCE_PN0P_/D",
+          "slack_ps": 93.99000000000001
+        }
+      }
+    },
+    "T02": {
+      "nominal": {
+        "setup_worst_slack_ps": 181.244686,
+        "hold_worst_slack_ps": 66.826254,
+        "setup_tns_ps": 0.0,
+        "hold_tns_ps": 0.0,
+        "setup_path": {
+          "startpoint": "u_array.g_pe_row[3].g_pe_col[2].u_pe.w[0]$_SDFFE_PP0P_/Q",
+          "endpoint": "u_array.g_pe_row[3].g_pe_col[2].u_pe.psum_south[18]$_SDFFE_PP0N_/D",
+          "slack_ps": 181.20000000000002
+        },
+        "hold_path": {
+          "startpoint": "g_skew[1].g_skewn.sr[0][5]$_SDFFCE_PN0P_/Q",
+          "endpoint": "u_array.g_pe_row[1].g_pe_col[0].u_pe.a_east[5]$_SDFFE_PP0N_/D",
+          "slack_ps": 66.83
+        }
+      }
+    },
+    "T03": {
+      "nominal": {
+        "setup_worst_slack_ps": 177.267537,
+        "hold_worst_slack_ps": 84.09881600000001,
+        "setup_tns_ps": 0.0,
+        "hold_tns_ps": 0.0,
+        "setup_path": {
+          "startpoint": "a_data[7]",
+          "endpoint": "u_array.g_pe_row[0].g_pe_col[0].u_pe.psum_south[15]$_SDFFE_PP0N_/D",
+          "slack_ps": 177.3
+        },
+        "hold_path": {
+          "startpoint": "u_array.g_pe_row[3].g_pe_col[0].u_pe.psum_south[2]$_SDFFE_PP0N_/Q",
+          "endpoint": "g_deskew[0].g_deskewn.dr[0][2]$_SDFFCE_PN0P_/D",
+          "slack_ps": 84.1
+        }
+      }
+    },
+    "T04": {
+      "nominal": {
+        "setup_worst_slack_ps": 235.33897100000002,
+        "hold_worst_slack_ps": 61.417144,
+        "setup_tns_ps": 0.0,
+        "hold_tns_ps": 0.0,
+        "setup_path": {
+          "startpoint": "u_array.g_pe_row[3].g_pe_col[3].u_pe.w[0]$_SDFFE_PP0P_/Q",
+          "endpoint": "u_array.g_pe_row[3].g_pe_col[3].u_pe.psum_south[15]$_SDFFE_PP0N_/D",
+          "slack_ps": 235.3
+        },
+        "hold_path": {
+          "startpoint": "g_skew[3].g_skewn.sr[1][3]$_SDFFCE_PN0P_/Q",
+          "endpoint": "g_skew[3].g_skewn.sr[2][3]$_SDFFCE_PN0P_/D",
+          "slack_ps": 61.42000000000001
+        }
+      }
+    },
+    "T05": {
+      "nominal": {
+        "setup_worst_slack_ps": 276.743203,
+        "hold_worst_slack_ps": 65.465756,
+        "setup_tns_ps": 0.0,
+        "hold_tns_ps": 0.0,
+        "setup_path": {
+          "startpoint": "u_array.g_pe_row[3].g_pe_col[1].u_pe.w[7]$_SDFFE_PP0P_/Q",
+          "endpoint": "u_array.g_pe_row[3].g_pe_col[1].u_pe.psum_south[8]$_SDFFE_PP0N_/D",
+          "slack_ps": 276.7
+        },
+        "hold_path": {
+          "startpoint": "g_skew[3].g_skewn.sr[1][4]$_SDFFCE_PN0P_/Q",
+          "endpoint": "g_skew[3].g_skewn.sr[2][4]$_SDFFCE_PN0P_/D",
+          "slack_ps": 65.47
+        }
+      }
+    },
+    "T06": {
+      "nominal": {
+        "setup_worst_slack_ps": 182.46372,
+        "hold_worst_slack_ps": 60.092043,
+        "setup_tns_ps": 0.0,
+        "hold_tns_ps": 0.0,
+        "setup_path": {
+          "startpoint": "u_array.g_pe_row[3].g_pe_col[2].u_pe.a_east[7]$_SDFFE_PP0N_/Q",
+          "endpoint": "u_array.g_pe_row[3].g_pe_col[3].u_pe.psum_south[15]$_SDFFE_PP0N_/D",
+          "slack_ps": 182.5
+        },
+        "hold_path": {
+          "startpoint": "g_skew[3].g_skewn.sr[1][7]$_SDFFCE_PN0P_/Q",
+          "endpoint": "g_skew[3].g_skewn.sr[2][7]$_SDFFCE_PN0P_/D",
+          "slack_ps": 60.089999999999996
+        }
+      }
+    },
+    "T07": {
+      "nominal": {
+        "setup_worst_slack_ps": 30.335845,
+        "hold_worst_slack_ps": 68.28260399999999,
+        "setup_tns_ps": 0.0,
+        "hold_tns_ps": 0.0,
+        "setup_path": {
+          "startpoint": "a_valid",
+          "endpoint": "u_array.g_pe_row[0].g_pe_col[0].u_pe.psum_south[15]$_SDFFE_PP0N_/D",
+          "slack_ps": 30.340000000000003
+        },
+        "hold_path": {
+          "startpoint": "g_skew[3].g_skewn.sr[1][7]$_SDFFCE_PN0P_/Q",
+          "endpoint": "g_skew[3].g_skewn.sr[2][7]$_SDFFCE_PN0P_/D",
+          "slack_ps": 68.28
+        }
+      }
+    },
+    "T08": {
+      "nominal": {
+        "setup_worst_slack_ps": 63.842602,
+        "hold_worst_slack_ps": 86.987801,
+        "setup_tns_ps": 0.0,
+        "hold_tns_ps": 0.0,
+        "setup_path": {
+          "startpoint": "u_array.g_pe_row[3].g_pe_col[2].u_pe.a_east[7]$_SDFFE_PP0N_/Q",
+          "endpoint": "u_array.g_pe_row[3].g_pe_col[3].u_pe.psum_south[17]$_SDFFE_PP0N_/D",
+          "slack_ps": 63.839999999999996
+        },
+        "hold_path": {
+          "startpoint": "g_skew[3].g_skewn.sr[0][4]$_SDFFCE_PN0P_/Q",
+          "endpoint": "g_skew[3].g_skewn.sr[1][4]$_SDFFCE_PN0P_/D",
+          "slack_ps": 86.99
+        }
+      }
+    },
+    "T09": {
+      "nominal": {
+        "setup_worst_slack_ps": 18.852142999999998,
+        "hold_worst_slack_ps": 76.70836200000001,
+        "setup_tns_ps": 0.0,
+        "hold_tns_ps": 0.0,
+        "setup_path": {
+          "startpoint": "u_array.g_pe_row[3].g_pe_col[3].u_pe.w[1]$_SDFFE_PP0P_/Q",
+          "endpoint": "u_array.g_pe_row[3].g_pe_col[3].u_pe.psum_south[18]$_SDFFE_PP0N_/D",
+          "slack_ps": 18.85
+        },
+        "hold_path": {
+          "startpoint": "g_skew[3].g_skewn.sr[1][1]$_SDFFCE_PN0P_/Q",
+          "endpoint": "g_skew[3].g_skewn.sr[2][1]$_SDFFCE_PN0P_/D",
+          "slack_ps": 76.71
+        }
+      }
+    },
+    "T10": {
+      "nominal": {
+        "setup_worst_slack_ps": -32.638006,
+        "hold_worst_slack_ps": 56.950569,
+        "setup_tns_ps": -89.742772,
+        "hold_tns_ps": 0.0,
+        "setup_path": {
+          "startpoint": "u_array.g_pe_row[3].g_pe_col[3].u_pe.w[1]$_SDFFE_PP0P_/Q",
+          "endpoint": "u_array.g_pe_row[3].g_pe_col[3].u_pe.psum_south[10]$_SDFFE_PP0N_/D",
+          "slack_ps": -32.64
+        },
+        "hold_path": {
+          "startpoint": "g_skew[3].g_skewn.sr[1][1]$_SDFFCE_PN0P_/Q",
+          "endpoint": "g_skew[3].g_skewn.sr[2][1]$_SDFFCE_PN0P_/D",
+          "slack_ps": 56.95
+        }
+      }
+    }
+  },
+  "4_cts": {
+    "T01": {
+      "nominal": {
+        "setup_worst_slack_ps": 296.030223,
+        "hold_worst_slack_ps": 68.236671,
+        "setup_tns_ps": 0.0,
+        "hold_tns_ps": 0.0,
+        "setup_path": {
+          "startpoint": "u_array.g_pe_row[3].g_pe_col[2].u_pe.a_east[7]$_SDFFE_PP0N_/Q",
+          "endpoint": "u_array.g_pe_row[3].g_pe_col[3].u_pe.psum_south[15]$_SDFFE_PP0N_/D",
+          "slack_ps": 296.0
+        },
+        "hold_path": {
+          "startpoint": "w_data[30]",
+          "endpoint": "u_array.g_pe_row[0].g_pe_col[3].u_pe.w[6]$_SDFFE_PP0P_/D",
+          "slack_ps": 68.24
+        }
+      }
+    },
+    "T02": {
+      "nominal": {
+        "setup_worst_slack_ps": 272.66979200000003,
+        "hold_worst_slack_ps": 65.44212300000001,
+        "setup_tns_ps": 0.0,
+        "hold_tns_ps": 0.0,
+        "setup_path": {
+          "startpoint": "u_array.g_pe_row[3].g_pe_col[1].u_pe.a_east[7]$_SDFFE_PP0N_/Q",
+          "endpoint": "u_array.g_pe_row[3].g_pe_col[2].u_pe.psum_south[18]$_SDFFE_PP0N_/D",
+          "slack_ps": 272.7
+        },
+        "hold_path": {
+          "startpoint": "a_data[13]",
+          "endpoint": "g_skew[1].g_skewn.sr[0][5]$_SDFFCE_PN0P_/D",
+          "slack_ps": 65.44
+        }
+      }
+    },
+    "T03": {
+      "nominal": {
+        "setup_worst_slack_ps": 331.41458,
+        "hold_worst_slack_ps": 69.056623,
+        "setup_tns_ps": 0.0,
+        "hold_tns_ps": 0.0,
+        "setup_path": {
+          "startpoint": "u_array.g_pe_row[2].g_pe_col[1].u_pe.a_east[7]$_SDFFE_PP0N_/Q",
+          "endpoint": "u_array.g_pe_row[2].g_pe_col[2].u_pe.psum_south[17]$_SDFFE_PP0N_/D",
+          "slack_ps": 331.40000000000003
+        },
+        "hold_path": {
+          "startpoint": "a_data[17]",
+          "endpoint": "g_skew[2].g_skewn.sr[0][1]$_SDFFCE_PN0P_/D",
+          "slack_ps": 69.06
+        }
+      }
+    },
+    "T04": {
+      "nominal": {
+        "setup_worst_slack_ps": 306.89796800000005,
+        "hold_worst_slack_ps": 79.737522,
+        "setup_tns_ps": 0.0,
+        "hold_tns_ps": 0.0,
+        "setup_path": {
+          "startpoint": "u_array.g_pe_row[1].g_pe_col[0].u_pe.a_east[7]$_SDFFE_PP0N_/Q",
+          "endpoint": "u_array.g_pe_row[1].g_pe_col[1].u_pe.psum_south[16]$_SDFFE_PP0N_/D",
+          "slack_ps": 306.9
+        },
+        "hold_path": {
+          "startpoint": "a_data[24]",
+          "endpoint": "g_skew[3].g_skewn.sr[0][0]$_SDFFCE_PN0P_/D",
+          "slack_ps": 79.74
+        }
+      }
+    },
+    "T05": {
+      "nominal": {
+        "setup_worst_slack_ps": 301.74753100000004,
+        "hold_worst_slack_ps": 73.820144,
+        "setup_tns_ps": 0.0,
+        "hold_tns_ps": 0.0,
+        "setup_path": {
+          "startpoint": "u_array.g_pe_row[3].g_pe_col[2].u_pe.a_east[7]$_SDFFE_PP0N_/Q",
+          "endpoint": "u_array.g_pe_row[3].g_pe_col[3].u_pe.psum_south[15]$_SDFFE_PP0N_/D",
+          "slack_ps": 301.7
+        },
+        "hold_path": {
+          "startpoint": "a_data[23]",
+          "endpoint": "g_skew[2].g_skewn.sr[0][7]$_SDFFCE_PN0P_/D",
+          "slack_ps": 73.82
+        }
+      }
+    },
+    "T06": {
+      "nominal": {
+        "setup_worst_slack_ps": 276.06362099999996,
+        "hold_worst_slack_ps": 81.203848,
+        "setup_tns_ps": 0.0,
+        "hold_tns_ps": 0.0,
+        "setup_path": {
+          "startpoint": "u_array.g_pe_row[3].g_pe_col[2].u_pe.a_east[7]$_SDFFE_PP0N_/Q",
+          "endpoint": "u_array.g_pe_row[3].g_pe_col[3].u_pe.psum_south[15]$_SDFFE_PP0N_/D",
+          "slack_ps": 276.1
+        },
+        "hold_path": {
+          "startpoint": "a_data[30]",
+          "endpoint": "g_skew[3].g_skewn.sr[0][6]$_SDFFCE_PN0P_/D",
+          "slack_ps": 81.2
+        }
+      }
+    },
+    "T07": {
+      "nominal": {
+        "setup_worst_slack_ps": 239.897102,
+        "hold_worst_slack_ps": 76.679967,
+        "setup_tns_ps": 0.0,
+        "hold_tns_ps": 0.0,
+        "setup_path": {
+          "startpoint": "a_valid",
+          "endpoint": "u_array.g_pe_row[0].g_pe_col[0].u_pe.psum_south[15]$_SDFFE_PP0N_/D",
+          "slack_ps": 239.9
+        },
+        "hold_path": {
+          "startpoint": "a_data[30]",
+          "endpoint": "g_skew[3].g_skewn.sr[0][6]$_SDFFCE_PN0P_/D",
+          "slack_ps": 76.68
+        }
+      }
+    },
+    "T08": {
+      "nominal": {
+        "setup_worst_slack_ps": 135.96347,
+        "hold_worst_slack_ps": 68.516225,
+        "setup_tns_ps": 0.0,
+        "hold_tns_ps": 0.0,
+        "setup_path": {
+          "startpoint": "u_array.g_pe_row[3].g_pe_col[2].u_pe.a_east[7]$_SDFFE_PP0N_/Q",
+          "endpoint": "u_array.g_pe_row[3].g_pe_col[3].u_pe.psum_south[15]$_SDFFE_PP0N_/D",
+          "slack_ps": 136.0
+        },
+        "hold_path": {
+          "startpoint": "w_data[27]",
+          "endpoint": "u_array.g_pe_row[0].g_pe_col[3].u_pe.w[3]$_SDFFE_PP0P_/D",
+          "slack_ps": 68.52
+        }
+      }
+    },
+    "T09": {
+      "nominal": {
+        "setup_worst_slack_ps": 68.339668,
+        "hold_worst_slack_ps": 76.857246,
+        "setup_tns_ps": 0.0,
+        "hold_tns_ps": 0.0,
+        "setup_path": {
+          "startpoint": "u_array.g_pe_row[3].g_pe_col[2].u_pe.a_east[7]$_SDFFE_PP0N_/Q",
+          "endpoint": "u_array.g_pe_row[3].g_pe_col[3].u_pe.psum_south[18]$_SDFFE_PP0N_/D",
+          "slack_ps": 68.33999999999999
+        },
+        "hold_path": {
+          "startpoint": "a_data[24]",
+          "endpoint": "g_skew[3].g_skewn.sr[0][0]$_SDFFCE_PN0P_/D",
+          "slack_ps": 76.86
+        }
+      }
+    },
+    "T10": {
+      "nominal": {
+        "setup_worst_slack_ps": 52.853834,
+        "hold_worst_slack_ps": 78.730829,
+        "setup_tns_ps": 0.0,
+        "hold_tns_ps": 0.0,
+        "setup_path": {
+          "startpoint": "u_array.g_pe_row[3].g_pe_col[3].u_pe.w[1]$_SDFFE_PP0P_/Q",
+          "endpoint": "u_array.g_pe_row[3].g_pe_col[3].u_pe.psum_south[10]$_SDFFE_PP0N_/D",
+          "slack_ps": 52.849999999999994
+        },
+        "hold_path": {
+          "startpoint": "u_array.g_pe_row[3].g_pe_col[2].u_pe.psum_south[16]$_SDFFE_PP0N_/Q",
+          "endpoint": "g_deskew[2].g_deskewn.dr[0][16]$_SDFFCE_PN0P_/D",
+          "slack_ps": 78.72999999999999
+        }
+      }
+    }
+  }
+}

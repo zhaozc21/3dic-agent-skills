@@ -1,0 +1,61 @@
+{
+  "cases": {
+    "aes128": {
+      "title": "AES-128 双层全流程",
+      "stage": "全流程",
+      "directory": "aes128",
+      "engine": "aes",
+      "version": "1",
+      "status": "available",
+      "budget_seconds": 5607,
+      "max_candidate_replays": 2,
+      "score_format": "routing"
+    },
+    "rtl-3d-tpu-4x4": {
+      "title": "RTL-3D · TPU 4×4",
+      "stage": "架构与分层设计",
+      "directory": "rtl-3d/tpu-4x4",
+      "engine": "tier",
+      "version": "open-1",
+      "status": "available",
+      "budget_seconds": 420,
+      "max_candidate_replays": 4,
+      "score_format": "points"
+    },
+    "rtl-3d-jpeg": {
+      "title": "RTL-3D · JPEG",
+      "stage": "架构与分层设计",
+      "status": "catalog",
+      "budget_seconds": 420,
+      "score_format": "points"
+    },
+    "3d-flow-ariane": {
+      "title": "3D-Flow · Ariane",
+      "stage": "后端物理实现",
+      "status": "catalog",
+      "budget_seconds": 300,
+      "score_format": "placement"
+    },
+    "3d-flow-swerv": {
+      "title": "3D-Flow · SweRV",
+      "stage": "后端物理实现",
+      "status": "catalog",
+      "budget_seconds": 300,
+      "score_format": "placement"
+    },
+    "btassign-swerv": {
+      "title": "BTAssign · SweRV",
+      "stage": "堆叠互连与物理场分析",
+      "status": "catalog",
+      "budget_seconds": 420,
+      "score_format": "contest"
+    },
+    "btassign-bp": {
+      "title": "BTAssign · bp",
+      "stage": "堆叠互连与物理场分析",
+      "status": "catalog",
+      "budget_seconds": 420,
+      "score_format": "contest"
+    }
+  }
+}

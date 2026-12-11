@@ -1,0 +1,11 @@
+{
+  "candidate": "T04",
+  "mode": "activation_window",
+  "timing": {
+    "setup_worst_slack_ps": -264.149487,
+    "hold_worst_slack_ps": 5.618575,
+    "setup_tns_ps": -2002.975702,
+    "hold_tns_ps": 0.0
+  },
+  "physical_rules_ok": true
+}

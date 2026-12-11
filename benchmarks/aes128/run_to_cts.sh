@@ -1,6 +1,22 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+check_input_revisions() {
+  if [[ $(git -C "$1" rev-parse HEAD) != 92420e3889216c65aa5518e9de7efc94f9776c81 ]]; then
+    printf 'Incorrect TaiWei Pin-3D revision at %s\n' "$1" >&2
+    return 1
+  fi
+  if [[ $(git -C "$2" rev-parse HEAD) != 568eb04da9173695d6bfc1b10ba868e0b6b8a9fa ]]; then
+    printf 'Incorrect ORFS-Research revision at %s\n' "$2" >&2
+    return 1
+  fi
+}
+
+if [[ $# == 3 && $1 == --check-inputs ]]; then
+  check_input_revisions "$2" "$3"
+  exit
+fi
+
 if (( $# != 4 )); then
   printf 'Usage: bash run_to_cts.sh TAIWEI_CHECKOUT ORFS_CHECKOUT OUTPUT_DIR {best|relaxed}\n' >&2
   exit 2
@@ -10,8 +26,7 @@ script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
 taiwei=$(realpath -e "$1")
 orfs=$(realpath -e "$2")
 out=$(realpath -m "$3")
-test "$(git -C "$taiwei" rev-parse HEAD)" = 92420e3889216c65aa5518e9de7efc94f9776c81
-test "$(git -C "$orfs" rev-parse HEAD)" = 568eb04da9173695d6bfc1b10ba868e0b6b8a9fa
+check_input_revisions "$taiwei" "$orfs"
 export OPENROAD_EXE=$(command -v "${OPENROAD_CTS_EXE:-openroad}")
 export YOSYS_EXE=$(command -v "${YOSYS_EXE:-yosys}")
 export PYTHON_EXE=$(command -v "${PYTHON_EXE:-python3}")
