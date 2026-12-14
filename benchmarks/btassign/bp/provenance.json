@@ -1,0 +1,23 @@
+{
+  "upstream": "Open3DBench v1.1 LoL",
+  "revision": "e6d23148beed101b7741960f8aa967544259b0df",
+  "source_archive_sha256": "b7409bf46c99e7a2ad5cdf9ed807c1ade5a787d6ce33865b15fbc3fd7129ad9b",
+  "native_artifact_sha256": {
+    "source": "b9ecf7115b6a414a7757ca1124deeae704666f6f8b2b2d679cfaddd78b71b538",
+    "stock_odb": "ccdd840c48ca0af7ff71b1d1e4daf5e7de1e4291f22d84bde06cc9da8d95c19c",
+    "converted_def": "7b0993280e1b65fcb950c8a355dbfdd2c4ffa97ca87e28960c71749af4362070",
+    "native_capacity": "d9c2c7e68ac758526fec8a198ccfaa40909017f9f2f0943b96f3c5732e2f03ef"
+  },
+  "routing_landing_rules": {
+    "scale": 20,
+    "converter_offset": [
+      20140,
+      22400
+    ],
+    "footprint_dbu": [
+      2000,
+      2000
+    ],
+    "old_routes_counted_in_usage": true
+  }
+}

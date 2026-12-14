@@ -10,6 +10,7 @@ from .native import (
     ToolFailure, calibrate_tier, check_aes_environment, check_tier_environment,
     grade_aes, grade_tier, settings, tier_config,
 )
+from .placement_trial import materialize_inputs, practice as practice_layout, prepare_sources, result_fields, run_layout_trial
 from .report import build
 from .tier_trial import run_tier
 from .trial import run_timed
@@ -60,25 +61,31 @@ def main(argv=None):
             print(build(args.out, args.records))
             return 0
         case = Case.load(args.case)
+        config = settings(args.config)
+        materialize = None
+        if case.engine == "placement":
+            materialize = lambda path: materialize_inputs(case, config, path)
         if args.action == "prepare":
-            if args.config is not None:
-                check = {"aes": check_aes_environment, "tier": check_tier_environment}[case.engine]
-                check(case, settings(args.config))
-            trial = Trial.prepare(args.out, case)
+            check = {"aes": check_aes_environment, "tier": check_tier_environment}.get(case.engine)
+            if args.config is not None and check is not None:
+                check(case, config)
+            trial = Trial.prepare(args.out, case, materialize)
             trial.verify_inputs()
             print(trial.root)
             return 0
         if args.action == "run":
             root = args.out.resolve()
-            trial = Trial(root, case) if (root / "trial.json").is_file() else Trial.prepare(root, case)
-            runner = run_tier if case.engine == "tier" else run_timed
-            record = runner(trial, settings(args.config), args.agent, args.model, args.effort,
+            trial = Trial(root, case) if (root / "trial.json").is_file() else Trial.prepare(root, case, materialize)
+            runner = {"aes": run_timed, "tier": run_tier, "placement": run_layout_trial, "bond": run_layout_trial}[case.engine]
+            record = runner(trial, config, args.agent, args.model, args.effort,
                             args.attempt, args.agent_name)
             print(json.dumps(record, ensure_ascii=False, indent=2))
             return 0 if record["status"] == "valid" else 1
         root = args.out.resolve()
-        config = settings(args.config)
         if args.action == "calibrate":
+            if case.engine in ("placement", "bond"):
+                prepare_sources(case, config, root)
+                return 0
             if case.engine != "tier":
                 raise ValueError(f"Use grade --baseline for {case.name}")
             if args.workers < 1:
@@ -94,6 +101,12 @@ def main(argv=None):
             detail = {"scenarios": result.get("scenarios", {}), "reason": result.get("reason")}
             valid = result["valid"]
             full = result["full_score"]
+        elif case.engine in ("placement", "bond"):
+            if args.regrade is not None:
+                raise ValueError("Use grade --submission or grade --baseline for a placement case")
+            result = practice_layout(case, config, root, args.submission)
+            valid, score, full, detail = result_fields(case, result)
+            result["score"] = score
         else:
             valid, full, result, detail = practice_aes(case, config, root, args)
         record = {

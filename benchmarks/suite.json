@@ -25,35 +25,51 @@
     "rtl-3d-jpeg": {
       "title": "RTL-3D · JPEG",
       "stage": "架构与分层设计",
-      "status": "catalog",
+      "directory": "rtl-3d/jpeg",
+      "engine": "tier",
+      "version": "open-2",
+      "status": "available",
       "budget_seconds": 420,
+      "max_candidate_replays": 2,
       "score_format": "points"
     },
     "3d-flow-ariane": {
       "title": "3D-Flow · Ariane",
       "stage": "后端物理实现",
-      "status": "catalog",
+      "directory": "3d-flow/ariane",
+      "engine": "placement",
+      "version": "13-two-tier-refined",
+      "status": "available",
       "budget_seconds": 300,
-      "score_format": "placement"
+      "score_format": "placement-robust"
     },
     "3d-flow-swerv": {
       "title": "3D-Flow · SweRV",
       "stage": "后端物理实现",
-      "status": "catalog",
+      "directory": "3d-flow/swerv",
+      "engine": "placement",
+      "version": "6",
+      "status": "available",
       "budget_seconds": 300,
       "score_format": "placement"
     },
     "btassign-swerv": {
       "title": "BTAssign · SweRV",
       "stage": "堆叠互连与物理场分析",
-      "status": "catalog",
+      "directory": "btassign/swerv",
+      "engine": "bond",
+      "version": "1",
+      "status": "available",
       "budget_seconds": 420,
       "score_format": "contest"
     },
     "btassign-bp": {
       "title": "BTAssign · bp",
       "stage": "堆叠互连与物理场分析",
-      "status": "catalog",
+      "directory": "btassign/bp",
+      "engine": "bond",
+      "version": "1",
+      "status": "available",
       "budget_seconds": 420,
       "score_format": "contest"
     }

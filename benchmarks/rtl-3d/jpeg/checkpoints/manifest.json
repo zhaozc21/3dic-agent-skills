@@ -1,0 +1,229 @@
+{
+  "version": "open-2",
+  "timed_drc": "calibration",
+  "openroad": "26Q2-1164-g08f67ee5ec",
+  "yosys": "0.50",
+  "top": "jpeg_encoder",
+  "scoring": {
+    "nominal": {
+      "score_floor_candidate": "T03",
+      "requires_native_measurement": true
+    },
+    "reset_release": {
+      "score_floor_candidate": "T03",
+      "requires_native_measurement": true
+    },
+    "tight_results": {
+      "score_floor_candidate": "T02",
+      "requires_native_measurement": true
+    },
+    "late_quantizer": {
+      "score_floor_candidate": "T02",
+      "requires_native_measurement": true
+    }
+  },
+  "lef": [
+    "technology/NangateOpenCellLibrary.tech21.lef",
+    "technology/NangateOpenCellLibrary.macro.mod.bottom.lef",
+    "technology/NangateOpenCellLibrary.macro.mod.upper.lef"
+  ],
+  "liberty": [
+    "technology/NangateOpenCellLibrary_typical.bottom.lib",
+    "technology/NangateOpenCellLibrary_typical.upper.lib"
+  ],
+  "rcx_rules": "technology/NangateOpenCellLibrary.tech.rcx_patterns.rules",
+  "logic_model": "technology/NangateOpenCellLibrary_typical.lib",
+  "seed": "technology/seed.v",
+  "files": {
+    "T01/late_quantizer.sdc": "ef7b388315f1c5707a30f9e2bf19d22b6f4edb19985084722628cb16ecde05c2",
+    "T01/nominal.sdc": "24bbf35fde576dd930a38e500390655083a5c0edff83d5d64227af4b3864be81",
+    "T01/reset_release.sdc": "ee2c8d2fa99ba9a64ec860f82a426563bc2cf984e9642f5b0c6c5a540fb94aa3",
+    "T01/routed.def.gz.00": "67673fed8cc7366a595aae2ced43165ae3c6994ec96dec70dcb11d815d10f1b6",
+    "T01/routed.def.gz.01": "3b1d84ae55bab4bac422c6999b18d01f6fc300d5321e0505690292760fe1c559",
+    "T01/routed.def.gz.02": "9e19b0c4f0d449c5d311a1d36cababaad84aa40bf147daa054eb7b524d062930",
+    "T01/routed.def.gz.03": "5ced6ff8e9ea555c447a4b0ecb26b7c31b6c8a4d2553b26c50d5c03c926e6665",
+    "T01/routed.def.gz.04": "98dca7bd8b89708acab320eeae35b6a4907d021f9073e34258160ea8e646b146",
+    "T01/routed.def.gz.05": "11c3b54bfee718bf726962f5aa811d35a7a6428a67d96adf228430d388aef53c",
+    "T01/routed.def.gz.06": "d07d3153900e9088b1ab7b7ec86489ade55f3e3820f4d668f5b258793b6d8b5a",
+    "T01/routed.v.gz": "9e2557f9fa17d10065eb711668a58efa72fa67c3e48c1d56d1c30f488de701cf",
+    "T01/tight_results.sdc": "35127c9f766caaa9b3855ddf6c77217b5cac953b7ffa4bc76a1f93f77f9f78cd",
+    "T02/late_quantizer.sdc": "ef7b388315f1c5707a30f9e2bf19d22b6f4edb19985084722628cb16ecde05c2",
+    "T02/nominal.sdc": "bc280c7f6d583611427745c285427494ab9950a91e0127d31d2c4e5f056dd465",
+    "T02/reset_release.sdc": "ee2c8d2fa99ba9a64ec860f82a426563bc2cf984e9642f5b0c6c5a540fb94aa3",
+    "T02/routed.def.gz.00": "f5ae01a36934d7cdbbcae0a44d7af6bd68133b6ec77204d8cc2613edf6a8afc0",
+    "T02/routed.def.gz.01": "d019f64973dc20ef1d5f8eb5d0b265271a94f13e97d189cbaddf95068ce5a935",
+    "T02/routed.def.gz.02": "b732dd34d2f6893ac5ffbd85e992edbc736959b8c82b3e049ea387ff1ee60f84",
+    "T02/routed.def.gz.03": "46dbdd4305653068573f49ecc6b3b8dcdbb6a4de67e20e37443c72d987004b86",
+    "T02/routed.def.gz.04": "58956902fbf348c73d79fd0baf72956d5e859fdbd396012123a0ee4071d6a1c8",
+    "T02/routed.def.gz.05": "5bd361d792f3d017d7a0cc824705cc8ac118592f7628d4d34753856e910dff25",
+    "T02/routed.def.gz.06": "c305bd4a495109ec9b2a6eb96440d4304fe44c0f0112194e879a4d04c3cdf344",
+    "T02/routed.v.gz": "2dfc6f03d62c6eddc67fead89ffc8ed644d4453f2180110dc33e2b0a9a2ca037",
+    "T02/tight_results.sdc": "35127c9f766caaa9b3855ddf6c77217b5cac953b7ffa4bc76a1f93f77f9f78cd",
+    "T03/late_quantizer.sdc": "ef7b388315f1c5707a30f9e2bf19d22b6f4edb19985084722628cb16ecde05c2",
+    "T03/nominal.sdc": "307a0d6e04f59a0b471352103077754f41138c6748c8d262a25a6e53f40b0f3b",
+    "T03/reset_release.sdc": "ee2c8d2fa99ba9a64ec860f82a426563bc2cf984e9642f5b0c6c5a540fb94aa3",
+    "T03/routed.def.gz.00": "1be29538519a7840f94fbfb70e816c8128579106e6a3f82d597efa54c547699f",
+    "T03/routed.def.gz.01": "8d1d69c26ed091ba02531ae1b0bdad6a712a8ca71c09ea47574a8193bebfd22a",
+    "T03/routed.def.gz.02": "9df93959f3922f5ef505fa4f1e8e5c978f497747748ff7bd43a3abd97e712c91",
+    "T03/routed.def.gz.03": "07d1d63c4712bab02b38845f16c219f44f137b0099e3d4d95575282c7f99477c",
+    "T03/routed.def.gz.04": "fc22150753e31d7fbc1621d7a291614e76a099f7da26a207e59168a2b2fe41e0",
+    "T03/routed.def.gz.05": "3e81bb46436ccb97a79c87b052f6f3ce8da3f228dddbbcb1b04dbbdb9495e1d7",
+    "T03/routed.def.gz.06": "311ca7e5ab06509f0517ea2ae81bd94e067c756bc1deab5f4d58689f3aaac617",
+    "T03/routed.v.gz": "7a275a3daf5e298593338bb721ef957e1c02614839dd6940f9cef2067ddc930e",
+    "T03/tight_results.sdc": "35127c9f766caaa9b3855ddf6c77217b5cac953b7ffa4bc76a1f93f77f9f78cd",
+    "T04/late_quantizer.sdc": "ef7b388315f1c5707a30f9e2bf19d22b6f4edb19985084722628cb16ecde05c2",
+    "T04/nominal.sdc": "eb3effd9cabdceeeeabf6fdf8ac5ae249a98c6135aaf5710de9d0ea7bc266350",
+    "T04/reset_release.sdc": "ee2c8d2fa99ba9a64ec860f82a426563bc2cf984e9642f5b0c6c5a540fb94aa3",
+    "T04/routed.def.gz.00": "89bde6f9662cceaa7c91095c7830f8c176fc814f2f1a36025669934c3a4d95f4",
+    "T04/routed.def.gz.01": "8117f6ae53faf8b0ed659eb12a896b5f86ddf70b2e8572303cfcf00120b258f8",
+    "T04/routed.def.gz.02": "2277bfd16a6f59a74e60d47296b250a21827757fabb5c9138ee83cb838f929fc",
+    "T04/routed.def.gz.03": "27194bb1a4982b7b6ee0821c64aada34d81aacc747be3608118b4d266ddcd167",
+    "T04/routed.def.gz.04": "4b330792e5b8bbea34aa43ef80cbe42e199d90e7f0429fee6eb42cbb7ff8ed7d",
+    "T04/routed.def.gz.05": "a2f35c5e4c9e7c973db21190486446e90cd83170f276eb14ecaf9289e1a6f4ed",
+    "T04/routed.def.gz.06": "3fdd247b5ddda1ef4b9d6620c6dc230da23831f1c75af88c4b689b530fe8f59a",
+    "T04/routed.v.gz": "f98622e9c37e7c42091bec7a6bc649ccf9b5c92313b32ec007b69c0dfffe887f",
+    "T04/tight_results.sdc": "35127c9f766caaa9b3855ddf6c77217b5cac953b7ffa4bc76a1f93f77f9f78cd",
+    "T05/late_quantizer.sdc": "ef7b388315f1c5707a30f9e2bf19d22b6f4edb19985084722628cb16ecde05c2",
+    "T05/nominal.sdc": "307a0d6e04f59a0b471352103077754f41138c6748c8d262a25a6e53f40b0f3b",
+    "T05/reset_release.sdc": "ee2c8d2fa99ba9a64ec860f82a426563bc2cf984e9642f5b0c6c5a540fb94aa3",
+    "T05/routed.def.gz.00": "6e2dde9924ee67ebe116303325792e902d04f881443a6517f673cac61924cea0",
+    "T05/routed.def.gz.01": "ebba9d8cde105766bae62ff9dbb15e8b487244d26a041beec5c49ece3a605097",
+    "T05/routed.def.gz.02": "6689ffa7b3db60c45033fbb42a203b42d4e843224f2e72f896ced4ff686e63c6",
+    "T05/routed.def.gz.03": "7014ea3a5a88a729cdb05994f1885ee4a6d6afdd40025a848a9c3fe72bd588e2",
+    "T05/routed.def.gz.04": "3b0fbc05da288465c344266cda3df41cc332b9ca522adbae99baf46e519b3367",
+    "T05/routed.def.gz.05": "22582eee27bf864aec0b96119df7751cb8e4ff1a4fdae4c39fb26e480fb52deb",
+    "T05/routed.def.gz.06": "28cd19dd1ad66be5741157573c9fc41e3c80eba96a66af63cce0cbf4a49bce29",
+    "T05/routed.v.gz": "360727f9fb16eecf72217bca6357e32e8b0c51d02e793662f2c7ccc07a3bf8af",
+    "T05/tight_results.sdc": "35127c9f766caaa9b3855ddf6c77217b5cac953b7ffa4bc76a1f93f77f9f78cd",
+    "T06/late_quantizer.sdc": "ef7b388315f1c5707a30f9e2bf19d22b6f4edb19985084722628cb16ecde05c2",
+    "T06/nominal.sdc": "955c570497f92000b7669e5a8cd609bf68f3d711a44171bae6254023b09df1f1",
+    "T06/reset_release.sdc": "ee2c8d2fa99ba9a64ec860f82a426563bc2cf984e9642f5b0c6c5a540fb94aa3",
+    "T06/routed.def.gz.00": "477d90bc0354b11b10b89bd0436a6095565708902a8518422243cb472162c69f",
+    "T06/routed.def.gz.01": "acfeca1298b0eb8b47a8e42667ea77170c8e5e3f0256b474f05ce0c8abee113e",
+    "T06/routed.def.gz.02": "b191a839f737c1efda60becf62ebb77f126af72b76cf02bddce75608c9112cdb",
+    "T06/routed.def.gz.03": "465bcd6ec074aaab9497e8f35a6962e479017d9e7012e25d315bc4edb7ae96a8",
+    "T06/routed.def.gz.04": "99e26b41d7a38eb8a5f25cc302b10589dd9436f3f4116e709fdf56fa05c5c954",
+    "T06/routed.def.gz.05": "0d2ee90feda9f4088ade6682515d921d94e92129ef1044fecec1ec266c73a805",
+    "T06/routed.def.gz.06": "44a334b8f0b1dbff60194a221db261b242e1f75a8262450ea00a0e6cc8129475",
+    "T06/routed.v.gz": "32eb114ae633267d0b3a822ee9d7961786730732593f2f83847870e98c425c22",
+    "T06/tight_results.sdc": "35127c9f766caaa9b3855ddf6c77217b5cac953b7ffa4bc76a1f93f77f9f78cd",
+    "technology/NangateOpenCellLibrary.macro.mod.bottom.lef": "0cfb58815a2943bb0ef8b8abe291e744b5bfa16db86b470b541ed36e86f4ccb3",
+    "technology/NangateOpenCellLibrary.macro.mod.upper.lef": "165a8165604d32f718b55300326ecc3fd5e35defa7bf559df6ea9f05334a0b0a",
+    "technology/NangateOpenCellLibrary.tech.rcx_patterns.rules": "35e8d1b761ebf0b42ead39306500a1e8ba639ebfd994b5860b7e15450ea64dfc",
+    "technology/NangateOpenCellLibrary.tech21.lef": "6be899792c9d9d60679280af49acf1c846fd429297c4052b3058fc5b68b43844",
+    "technology/NangateOpenCellLibrary_typical.bottom.lib": "36d74d8bdbf463906129ea7915146cdc512f02baf501a0f846679bb189019404",
+    "technology/NangateOpenCellLibrary_typical.lib": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "technology/NangateOpenCellLibrary_typical.upper.lib": "119389a4bb47c6f59674178843f40becef4b64722871a51807ccb9e596ffd23a",
+    "technology/seed.v": "472013e5da29d58c468952f6b1641bdfa58b1b3e8c5d7f4af5da492c6bf39080"
+  },
+  "candidates": {
+    "T01": {
+      "def": [
+        "T01/routed.def.gz.00",
+        "T01/routed.def.gz.01",
+        "T01/routed.def.gz.02",
+        "T01/routed.def.gz.03",
+        "T01/routed.def.gz.04",
+        "T01/routed.def.gz.05",
+        "T01/routed.def.gz.06"
+      ],
+      "verilog": "T01/routed.v.gz",
+      "constraints": {
+        "nominal": "T01/nominal.sdc",
+        "reset_release": "T01/reset_release.sdc",
+        "tight_results": "T01/tight_results.sdc",
+        "late_quantizer": "T01/late_quantizer.sdc"
+      }
+    },
+    "T02": {
+      "def": [
+        "T02/routed.def.gz.00",
+        "T02/routed.def.gz.01",
+        "T02/routed.def.gz.02",
+        "T02/routed.def.gz.03",
+        "T02/routed.def.gz.04",
+        "T02/routed.def.gz.05",
+        "T02/routed.def.gz.06"
+      ],
+      "verilog": "T02/routed.v.gz",
+      "constraints": {
+        "nominal": "T02/nominal.sdc",
+        "reset_release": "T02/reset_release.sdc",
+        "tight_results": "T02/tight_results.sdc",
+        "late_quantizer": "T02/late_quantizer.sdc"
+      }
+    },
+    "T03": {
+      "def": [
+        "T03/routed.def.gz.00",
+        "T03/routed.def.gz.01",
+        "T03/routed.def.gz.02",
+        "T03/routed.def.gz.03",
+        "T03/routed.def.gz.04",
+        "T03/routed.def.gz.05",
+        "T03/routed.def.gz.06"
+      ],
+      "verilog": "T03/routed.v.gz",
+      "constraints": {
+        "nominal": "T03/nominal.sdc",
+        "reset_release": "T03/reset_release.sdc",
+        "tight_results": "T03/tight_results.sdc",
+        "late_quantizer": "T03/late_quantizer.sdc"
+      }
+    },
+    "T04": {
+      "def": [
+        "T04/routed.def.gz.00",
+        "T04/routed.def.gz.01",
+        "T04/routed.def.gz.02",
+        "T04/routed.def.gz.03",
+        "T04/routed.def.gz.04",
+        "T04/routed.def.gz.05",
+        "T04/routed.def.gz.06"
+      ],
+      "verilog": "T04/routed.v.gz",
+      "constraints": {
+        "nominal": "T04/nominal.sdc",
+        "reset_release": "T04/reset_release.sdc",
+        "tight_results": "T04/tight_results.sdc",
+        "late_quantizer": "T04/late_quantizer.sdc"
+      }
+    },
+    "T05": {
+      "def": [
+        "T05/routed.def.gz.00",
+        "T05/routed.def.gz.01",
+        "T05/routed.def.gz.02",
+        "T05/routed.def.gz.03",
+        "T05/routed.def.gz.04",
+        "T05/routed.def.gz.05",
+        "T05/routed.def.gz.06"
+      ],
+      "verilog": "T05/routed.v.gz",
+      "constraints": {
+        "nominal": "T05/nominal.sdc",
+        "reset_release": "T05/reset_release.sdc",
+        "tight_results": "T05/tight_results.sdc",
+        "late_quantizer": "T05/late_quantizer.sdc"
+      }
+    },
+    "T06": {
+      "def": [
+        "T06/routed.def.gz.00",
+        "T06/routed.def.gz.01",
+        "T06/routed.def.gz.02",
+        "T06/routed.def.gz.03",
+        "T06/routed.def.gz.04",
+        "T06/routed.def.gz.05",
+        "T06/routed.def.gz.06"
+      ],
+      "verilog": "T06/routed.v.gz",
+      "constraints": {
+        "nominal": "T06/nominal.sdc",
+        "reset_release": "T06/reset_release.sdc",
+        "tight_results": "T06/tight_results.sdc",
+        "late_quantizer": "T06/late_quantizer.sdc"
+      }
+    }
+  }
+}

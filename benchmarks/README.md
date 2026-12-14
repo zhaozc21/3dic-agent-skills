@@ -1,5 +1,17 @@
 # Benchmark catalog
 
+[**Live results**](https://zhaozc21.github.io/3dic-agent-skills/) · [Display score and comparison policy](SCORING.md) · [Per-attempt records](results/README.md)
+
+| ID | Circuit | Decision | Budget | Effort |
+|---|---|---|---:|---|
+| T01 | [AES-128](aes128/) | Full two-tier implementation | 5,607 s | Unrecorded |
+| T02 | [TPU 4×4](rtl-3d/tpu-4x4/) | Tier assignment | 420 s | High |
+| T03 | [JPEG](rtl-3d/jpeg/) | Tier assignment | 420 s | Medium |
+| T04 | [Ariane](3d-flow/ariane/) | Joint placement repair | 300 s | Medium |
+| T05 | [SweRV](3d-flow/) | Displacement reduction | 300 s | Medium |
+| T06 | [SweRV](btassign/) | Bond assignment | 420 s | Medium |
+| T07 | [bp](btassign/) | Bond assignment | 420 s | Medium |
+
 ## Run an evaluation
 
 Use Python 3.12 or later and run these commands from the repository root.
@@ -77,10 +89,10 @@ These cases support matched, cross-circuit evaluations under the fixed tool budg
 | Method and circuit | Task | Upstream material |
 |---|---|---|
 | **[RTL-3D · TPU 4×4](rtl-3d/tpu-4x4/README.md)** | Choose tier assignments under five timing and area conditions. The package includes the open evaluator and nine model scores. | The published TPU RTL was parameterized as a 4×4 array and implemented for this study. [TaiWei Pin-3D](https://github.com/CODA-Team/TaiWei-Pin-3D) |
-| **RTL-3D · JPEG** | Choose layouts for nominal operation, reset release, tight output timing, and a late quantizer interface | [TaiWei Pin-3D](https://github.com/CODA-Team/TaiWei-Pin-3D) |
-| **3D-Flow · Ariane** | Repair standard-cell overlap across a packet of local geometry, site and terminal constraints | [Open3DBench release](https://github.com/lamda-bbo/Open3DBench/tree/e6d23148beed101b7741960f8aa967544259b0df) |
-| **3D-Flow · SweRV** | Evaluate the same repair method on a different released design | [Open3DBench release](https://github.com/lamda-bbo/Open3DBench/tree/e6d23148beed101b7741960f8aa967544259b0df) |
-| **BTAssign · SweRV** | Reassign bonding sites for 384 selected cross-tier signals within available escape capacity | [Open3DBench](https://github.com/lamda-bbo/Open3DBench) |
-| **BTAssign · `bp`** | Repeat the terminal assignment task on another circuit with its own routing resources | [Open3DBench](https://github.com/lamda-bbo/Open3DBench) |
+| **[RTL-3D · JPEG](rtl-3d/jpeg/README.md)** | Choose layouts for four timing conditions. The package includes the open evaluator and nine model scores. | [TaiWei Pin-3D](https://github.com/CODA-Team/TaiWei-Pin-3D) |
+| **[3D-Flow · Ariane](3d-flow/ariane/README.md)** | Repair eleven local placement windows and verify the assembled layout | [Open3DBench release](https://github.com/lamda-bbo/Open3DBench/tree/e6d23148beed101b7741960f8aa967544259b0df) |
+| **[3D-Flow · SweRV](3d-flow/README.md)** | Evaluate the same repair method on a different released design | [Open3DBench release](https://github.com/lamda-bbo/Open3DBench/tree/e6d23148beed101b7741960f8aa967544259b0df) |
+| **[BTAssign · SweRV](btassign/README.md)** | Reassign bonding sites for 384 selected cross-tier signals within available escape capacity | [Open3DBench](https://github.com/lamda-bbo/Open3DBench) |
+| **[BTAssign · `bp`](btassign/README.md)** | Repeat the terminal assignment task on another circuit with its own routing resources | [Open3DBench](https://github.com/lamda-bbo/Open3DBench) |
 
 For a derivative task, record the upstream revision, changed constraints, design and routing checkpoints, tool versions, native checks and scoring rule. The source links identify the upstream inputs. The derived tasks require project-specific candidate layouts and reference data. [Evaluation protocol](../docs/evaluation.md) · [ICCAD 2023 B official materials](https://www.iccad-contest.org/2023/Problems.html)

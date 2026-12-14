@@ -1,5 +1,18 @@
 # 3DIC 设计 Skill 与评测
 
+[**模型榜单 ↗**](https://zhaozc21.github.io/3dic-agent-skills/) · [七道评测任务](benchmarks/README.md) · [百分制规则与数据下载](benchmarks/SCORING.md)
+
+七道题覆盖 AES-128 双层设计全流程、分层决策、布局修复和键合分配。模型均使用 Codex，不加载 Skill。每题取三次平均分，每组按题等权平均。横线表示未完整覆盖，未参与该组排名。
+
+| 模型 | 六道分项题 | AES-128 | 全部七题 |
+|---|---:|---:|---:|
+| GPT-6.2 Astra | **81.65** | 66.46 | **79.48** |
+| GPT-6.2 Sol | 74.02 | **66.64** | 72.96 |
+| GPT-6.1 Terra | 72.55 | — | — |
+| GPT-6.1 Sol | — | 33.33 | — |
+
+下文的 Skill 增益来自独立的配对实验。
+
 **RTL-3D** 选择值得复跑的逻辑分层，**3D-Flow** 修复双层局部布局重叠，**BTAssign** 给争抢同一位置或出线路径的跨层信号安排键合接点。这些方法都结合原生工具复核。 [English](README.md) · [题目目录](benchmarks/README.md) · [评测细节](docs/evaluation.md)
 
 | 3DIC 阶段 | 当前覆盖 |

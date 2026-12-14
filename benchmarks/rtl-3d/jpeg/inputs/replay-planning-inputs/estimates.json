@@ -1,0 +1,158 @@
+{
+  "T01": {
+    "nominal": {
+      "setup_worst_slack_ps": -77205.047607,
+      "hold_worst_slack_ps": -203.797877,
+      "setup_tns_ps": -79031226.5625,
+      "hold_tns_ps": -12940.313339
+    },
+    "reset_release": {
+      "setup_worst_slack_ps": -60505.046844,
+      "hold_worst_slack_ps": -203.797877,
+      "setup_tns_ps": -53604351.5625,
+      "hold_tns_ps": -12940.313339
+    },
+    "late_quantizer": {
+      "setup_worst_slack_ps": -60505.046844,
+      "hold_worst_slack_ps": -203.797877,
+      "setup_tns_ps": -53604351.5625,
+      "hold_tns_ps": -12940.313339
+    },
+    "tight_results": {
+      "setup_worst_slack_ps": -60505.046844,
+      "hold_worst_slack_ps": -203.797877,
+      "setup_tns_ps": -53604351.5625,
+      "hold_tns_ps": -12940.313339
+    }
+  },
+  "T02": {
+    "reset_release": {
+      "setup_worst_slack_ps": 2159.049988,
+      "hold_worst_slack_ps": -222.43268799999998,
+      "setup_tns_ps": 0.0,
+      "hold_tns_ps": -13428.607940999998
+    },
+    "nominal": {
+      "setup_worst_slack_ps": -8089.021683,
+      "hold_worst_slack_ps": -222.43268799999998,
+      "setup_tns_ps": -10822603.515625,
+      "hold_tns_ps": -13428.607940999998
+    },
+    "late_quantizer": {
+      "setup_worst_slack_ps": 203.831628,
+      "hold_worst_slack_ps": -222.43268799999998,
+      "setup_tns_ps": 0.0,
+      "hold_tns_ps": -13428.607940999998
+    },
+    "tight_results": {
+      "setup_worst_slack_ps": 50.963372,
+      "hold_worst_slack_ps": -222.43268799999998,
+      "setup_tns_ps": 0.0,
+      "hold_tns_ps": -13428.607940999998
+    }
+  },
+  "T03": {
+    "nominal": {
+      "setup_worst_slack_ps": -7907.5469969999995,
+      "hold_worst_slack_ps": -217.707887,
+      "setup_tns_ps": -10644902.34375,
+      "hold_tns_ps": -13341.751099
+    },
+    "reset_release": {
+      "setup_worst_slack_ps": 2147.945881,
+      "hold_worst_slack_ps": -217.707887,
+      "setup_tns_ps": 0.0,
+      "hold_tns_ps": -13341.751099
+    },
+    "tight_results": {
+      "setup_worst_slack_ps": 67.930855,
+      "hold_worst_slack_ps": -217.707887,
+      "setup_tns_ps": 0.0,
+      "hold_tns_ps": -13341.751099
+    },
+    "late_quantizer": {
+      "setup_worst_slack_ps": 205.350414,
+      "hold_worst_slack_ps": -217.707887,
+      "setup_tns_ps": 0.0,
+      "hold_tns_ps": -13341.751099
+    }
+  },
+  "T04": {
+    "nominal": {
+      "setup_worst_slack_ps": -75060.653687,
+      "hold_worst_slack_ps": -217.555806,
+      "setup_tns_ps": -84084554.6875,
+      "hold_tns_ps": -12987.833976999998
+    },
+    "reset_release": {
+      "setup_worst_slack_ps": -58360.652924,
+      "hold_worst_slack_ps": -217.555806,
+      "setup_tns_ps": -58595785.15625,
+      "hold_tns_ps": -12987.833976999998
+    },
+    "late_quantizer": {
+      "setup_worst_slack_ps": -58360.652924,
+      "hold_worst_slack_ps": -217.555806,
+      "setup_tns_ps": -58595785.15625,
+      "hold_tns_ps": -12987.833976999998
+    },
+    "tight_results": {
+      "setup_worst_slack_ps": -58360.652924,
+      "hold_worst_slack_ps": -217.555806,
+      "setup_tns_ps": -58595785.15625,
+      "hold_tns_ps": -12987.833976999998
+    }
+  },
+  "T05": {
+    "nominal": {
+      "setup_worst_slack_ps": -7907.5469969999995,
+      "hold_worst_slack_ps": -217.707887,
+      "setup_tns_ps": -10644902.34375,
+      "hold_tns_ps": -13341.751099
+    },
+    "reset_release": {
+      "setup_worst_slack_ps": 2147.945881,
+      "hold_worst_slack_ps": -217.707887,
+      "setup_tns_ps": 0.0,
+      "hold_tns_ps": -13341.751099
+    },
+    "tight_results": {
+      "setup_worst_slack_ps": 67.930855,
+      "hold_worst_slack_ps": -217.707887,
+      "setup_tns_ps": 0.0,
+      "hold_tns_ps": -13341.751099
+    },
+    "late_quantizer": {
+      "setup_worst_slack_ps": 205.350414,
+      "hold_worst_slack_ps": -217.707887,
+      "setup_tns_ps": 0.0,
+      "hold_tns_ps": -13341.751099
+    }
+  },
+  "T06": {
+    "nominal": {
+      "setup_worst_slack_ps": -7725.999832,
+      "hold_worst_slack_ps": -207.780942,
+      "setup_tns_ps": -10525422.851561999,
+      "hold_tns_ps": -12689.157486
+    },
+    "reset_release": {
+      "setup_worst_slack_ps": 2149.99938,
+      "hold_worst_slack_ps": -207.780942,
+      "setup_tns_ps": 0.0,
+      "hold_tns_ps": -12689.157486
+    },
+    "tight_results": {
+      "setup_worst_slack_ps": 64.34164200000001,
+      "hold_worst_slack_ps": -207.780942,
+      "setup_tns_ps": 0.0,
+      "hold_tns_ps": -12689.157486
+    },
+    "late_quantizer": {
+      "setup_worst_slack_ps": 203.26674,
+      "hold_worst_slack_ps": -207.780942,
+      "setup_tns_ps": 0.0,
+      "hold_tns_ps": -12689.157486
+    }
+  }
+}

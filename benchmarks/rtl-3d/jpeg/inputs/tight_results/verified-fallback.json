@@ -1,0 +1,10 @@
+{
+  "candidate": "T02",
+  "timing": {
+    "setup_worst_slack_ps": 23.797687,
+    "hold_worst_slack_ps": -214.391485,
+    "setup_tns_ps": 0.0,
+    "hold_tns_ps": -12838.094711
+  },
+  "new_drc": 0
+}

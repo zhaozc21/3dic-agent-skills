@@ -1,4 +1,4 @@
-"""Replay and grade the portable RTL-3D TPU 4×4 case."""
+"""Replay and grade a portable RTL-3D case."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -21,7 +21,14 @@ from read_native_checkpoint import load_checkpoint, sha256
 
 
 def load(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(read_text(path))
+
+
+def read_text(path):
+    if path.is_file():
+        return path.read_text(encoding="utf-8")
+    with gzip.open(path.with_suffix(path.suffix + ".gz"), "rt", encoding="utf-8") as stream:
+        return stream.read()
 
 
 def save(path, value):
@@ -58,8 +65,20 @@ def binding(path, switch, version):
 
 
 def expand(source, path):
-    with gzip.open(CHECKPOINTS / source, "rb") as compressed, path.open("xb") as output:
-        shutil.copyfileobj(compressed, output)
+    if isinstance(source, str):
+        archive = CHECKPOINTS / source
+    else:
+        archive = path.with_name(path.name + ".gz")
+        with archive.open("xb") as stream:
+            for part in source:
+                with (CHECKPOINTS / part).open("rb") as block:
+                    shutil.copyfileobj(block, stream)
+    try:
+        with gzip.open(archive, "rb") as compressed, path.open("xb") as output:
+            shutil.copyfileobj(compressed, output)
+    finally:
+        if not isinstance(source, str):
+            archive.unlink()
     return path
 
 
@@ -81,7 +100,7 @@ def execute(tool, directory, environment, script, log, *, python=False):
                        stdin=subprocess.DEVNULL, stdout=stream, stderr=subprocess.STDOUT, check=True)
 
 
-def native(candidate, tool, data, out, *, yosys=None):
+def native(candidate, tool, data, out, *, yosys=None, calibrated_drc=None):
     out.mkdir()
     checkpoint = data["candidates"][candidate]
     environment = {k: v for k, v in os.environ.items()
@@ -100,21 +119,34 @@ def native(candidate, tool, data, out, *, yosys=None):
     proof = None
     if yosys is not None:
         verilog = expand(checkpoint["verilog"], out / "routed.v")
+        seed = local_asset(data["seed"], out / "technology")
         command = [sys.executable, RUNTIME / "prove_transition_equivalence.py",
-                   "--yosys", yosys, "--seed", CHECKPOINTS / data["seed"], "--candidate", verilog,
+                   "--yosys", yosys, "--seed", seed, "--candidate", verilog,
                    "--lib", local_asset(data["logic_model"], out / "technology"),
                    "--out", out / "logic", "--top", data["top"]]
         proof = json.loads(subprocess.check_output(command, cwd=out, text=True))
-    execute(tool, out / "geometry", environment, "verify-geometry.tcl", "geometry.log")
-    counts = [line.split()[-1] for line in (out / "geometry/geometry.log").read_text().splitlines()
-              if line.startswith("TPU_NATIVE_DRC ")]
-    if len(counts) != 1:
-        raise ValueError("The native DRC result is missing or ambiguous")
     polygon_report = out / "connectivity.json"
-    execute(tool, out / "connectivity", environment | {"TPU_SIGNAL_REPORT": str(polygon_report)},
-            "check-tpu-polygon-connectivity.py", "openroad.log", python=True)
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        checks = [
+            pool.submit(execute, tool, out / "connectivity",
+                        environment | {"TPU_SIGNAL_REPORT": str(polygon_report)},
+                        "check-tpu-polygon-connectivity.py", "openroad.log", python=True),
+            pool.submit(execute, tool, out / "nominal", environment, "verify-signals.tcl", "native.log"),
+        ]
+        if calibrated_drc is None:
+            checks.append(pool.submit(execute, tool, out / "geometry", environment,
+                                      "verify-geometry.tcl", "geometry.log"))
+        for work in checks:
+            work.result()
+    if calibrated_drc is None:
+        markers = [line.split()[-1] for line in (out / "geometry/geometry.log").read_text().splitlines()
+                   if line.startswith("TPU_NATIVE_DRC ")]
+        if len(markers) != 1:
+            raise ValueError("The native DRC result is missing or ambiguous")
+        marker_count = int(markers[0])
+    else:
+        marker_count = calibrated_drc
     connectivity = load(polygon_report)
-    execute(tool, out / "nominal", environment, "verify-signals.tcl", "native.log")
     scenarios = {"nominal": timing(out / "nominal")}
     with (out / "nominal/wire-status.tsv").open() as stream:
         wires = list(csv.DictReader(stream, delimiter="\t"))
@@ -132,16 +164,24 @@ def native(candidate, tool, data, out, *, yosys=None):
     })
     alternate = environment | {"TIMING_SPEF": str(out / "nominal/routed.spef")}
     del alternate["TIMING_RCX_RULES"]
-    for key, sdc in checkpoint["constraints"].items():
-        if key == "nominal":
-            continue
+    def measure(item):
+        key, sdc = item
         execute(tool, out / key, alternate | {"TIMING_SDC": str(CHECKPOINTS / sdc)},
                 "open3dbench_checkpoint.tcl", "native.log")
-        scenarios[key] = timing(out / key)
+        return key, timing(out / key)
+
+    additional = [(key, sdc) for key, sdc in checkpoint["constraints"].items() if key != "nominal"]
+    if calibrated_drc is not None:
+        # The scenarios share a read-only SPEF generated by the nominal run.
+        with ThreadPoolExecutor(max_workers=len(additional) or 1) as pool:
+            scenarios.update(pool.map(measure, additional))
+    else:
+        scenarios.update(map(measure, additional))
     result = {
         "status": "complete", "candidate": candidate, "case_digest": case_digest(),
         "source": "routed_checkpoint", "routed": scenarios["nominal"]["routed"],
-        "new_drc": int(counts[0]), "no_drc_markers": counts == ["0"],
+        "new_drc": marker_count, "no_drc_markers": marker_count == 0,
+        "geometry_source": "checkpoint_calibration" if calibrated_drc is not None else "live",
         "signal_connectivity_ok": not any(
             connectivity[key] for key in ("failures", "missing_bonds", "duplicate_bond_sites")
         ),
@@ -174,11 +214,12 @@ def witnesses(assignment, paths):
     return [{"endpoint": end, "net": net} for end, net in sorted(evidence)]
 
 
-def scoring_table(observations):
+def scoring_table(observations, settings):
     packet = ROOT / "inputs"
     scopes = load(packet / "replay-planning-inputs/scopes.json")
     table, reference = {"scenarios": {}}, {"scenarios": {}}
     for name, scope in scopes.items():
+        condition = settings.get(name, {})
         choices = load(packet / name / "candidates.json")
         paths = load(packet / name / "paths.json")
         candidates = {}
@@ -186,7 +227,7 @@ def scoring_table(observations):
         for identifier, choice in choices.items():
             row = observations[identifier]
             measured = row["scenarios"][mode]
-            assignment = dict(line.split() for line in (packet / name / choice["assignment"]).read_text().splitlines())
+            assignment = dict(line.split() for line in read_text(packet / name / choice["assignment"]).splitlines())
             budget_ok = (max(choice["label_area_um2"]) <= scope["max_tier_area_um2"]
                          and choice["cut_nets"] <= scope["max_cut_nets"])
             candidates[identifier] = {
@@ -207,21 +248,38 @@ def scoring_table(observations):
         eligible = {key: row for key, row in candidates.items()
                     if row["witnesses"] and not legality(row, baseline["timing"], tolerance, hold)}
         best = max(eligible, key=lambda key: eligible[key]["timing"]["setup_worst_slack_ps"])
-        keep = eligible[best]["timing"]["setup_worst_slack_ps"] <= baseline["timing"]["setup_worst_slack_ps"] + tolerance
+        floor = condition.get("score_floor_candidate")
+        if floor is not None and floor not in eligible:
+            raise ValueError(f"The frozen scoring comparator is ineligible for {name}")
+        comparator = baseline if floor is None else candidates[floor]
+        keep = (floor is None and eligible[best]["timing"]["setup_worst_slack_ps"]
+                <= comparator["timing"]["setup_worst_slack_ps"] + tolerance)
         if keep:
             best = control
         rule = {"reference": best, "control": control, "candidates": candidates,
                 "baseline": baseline, "native_tolerance_ps": tolerance, "allow_baseline_only": keep}
         if hold:
             rule["mode_hold_floors_ps"] = hold
+        if floor is not None:
+            rule["score_floor_candidate"] = floor
         winner = candidates[best]
         expected = {"candidate": best, "evidence": winner["witnesses"][0]}
-        if name in {"tight_result", "activation_window"}:
+        if condition.get("requires_native_measurement", name in {"tight_result", "activation_window"}):
             rule["requires_native_measurement"] = True
             expected["measurement"] = {**winner["timing"], "new_drc": observations[best]["new_drc"]}
         table["scenarios"][name] = rule
         reference["scenarios"][name] = expected
     return table, reference
+
+
+def calibrated_marker_count(path, candidate):
+    cache = load(path)
+    if cache["case_digest"] != case_digest():
+        raise ValueError("The native geometry calibration is for a different checkpoint version")
+    count = cache.get("native_drc", {}).get(candidate)
+    if type(count) is not int or count < 0:
+        raise ValueError(f"Missing calibrated native geometry result for {candidate}")
+    return count
 
 
 def evaluate(submission, calibration):
@@ -232,7 +290,9 @@ def evaluate(submission, calibration):
 
 
 def main():
+    global ROOT, CHECKPOINTS
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--case-root", type=Path, default=ROOT)
     commands = cli.add_subparsers(dest="command", required=True)
     calibrate = commands.add_parser("calibrate")
     calibrate.add_argument("--openroad", type=Path, required=True)
@@ -242,11 +302,14 @@ def main():
     probe = commands.add_parser("probe")
     probe.add_argument("candidate")
     probe.add_argument("--openroad", type=Path, required=True)
+    probe.add_argument("--calibration", type=Path)
     probe.add_argument("--out", type=Path, required=True)
     score = commands.add_parser("grade")
     score.add_argument("--calibration", type=Path, required=True)
     score.add_argument("--submission", type=Path, required=True)
     args = cli.parse_args()
+    ROOT = args.case_root.resolve()
+    CHECKPOINTS = ROOT / "checkpoints"
     if args.command == "grade":
         result = evaluate(load(args.submission), args.calibration)
     else:
@@ -254,7 +317,10 @@ def main():
         tool = binding(args.openroad, "-version", data["openroad"])
         out = args.out.resolve()
         if args.command == "probe":
-            result = native(args.candidate, tool, data, out)
+            cached = None
+            if args.calibration is not None and data.get("timed_drc") == "calibration":
+                cached = calibrated_marker_count(args.calibration, args.candidate)
+            result = native(args.candidate, tool, data, out, calibrated_drc=cached)
         else:
             yosys = binding(args.yosys, "-V", data["yosys"])
             out.mkdir(parents=True)
@@ -264,11 +330,14 @@ def main():
 
             with ThreadPoolExecutor(max_workers=args.workers) as pool:
                 observations = dict(pool.map(replay, data["candidates"]))
-            table, reference = scoring_table(observations)
+            table, reference = scoring_table(observations, data.get("scoring", {}))
             result = grade(table, reference)
             if not (result["full_score"] and result["score"] == 100):
                 raise ValueError("Independent native reference did not reach full credit")
-            save(out / "calibration.json", {"case_digest": case_digest(), "judge": table})
+            save(out / "calibration.json", {
+                "case_digest": case_digest(), "judge": table,
+                "native_drc": {candidate: row["new_drc"] for candidate, row in observations.items()},
+            })
             save(out / "reference-submission.json", reference)
             save(out / "reference-score.json", result)
     print(json.dumps(result, ensure_ascii=False, indent=2))

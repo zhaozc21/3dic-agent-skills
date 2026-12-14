@@ -1,0 +1,56 @@
+{
+  "T01": {
+    "nominal": {
+      "setup_worst_slack_ps": -66244.32373,
+      "hold_worst_slack_ps": -224.769011,
+      "setup_tns_ps": -81745945.3125,
+      "hold_tns_ps": -14373.682022
+    },
+    "reset_release": {
+      "setup_worst_slack_ps": -49544.315338,
+      "hold_worst_slack_ps": -224.769011,
+      "setup_tns_ps": -54794757.8125,
+      "hold_tns_ps": -14373.682022
+    },
+    "tight_results": {
+      "setup_worst_slack_ps": -49544.315338,
+      "hold_worst_slack_ps": -224.769011,
+      "setup_tns_ps": -54794757.8125,
+      "hold_tns_ps": -14373.682022
+    },
+    "late_quantizer": {
+      "setup_worst_slack_ps": -49544.315338,
+      "hold_worst_slack_ps": -224.769011,
+      "setup_tns_ps": -54794757.8125,
+      "hold_tns_ps": -14373.682022
+    }
+  },
+  "T03": {
+    "nominal": {
+      "setup_worst_slack_ps": -11704.631805,
+      "hold_worst_slack_ps": -200.175822,
+      "setup_tns_ps": -13516742.1875,
+      "hold_tns_ps": -12501.906395
+    },
+    "reset_release": {
+      "setup_worst_slack_ps": 2101.092577,
+      "hold_worst_slack_ps": -200.175822,
+      "setup_tns_ps": 0.0,
+      "hold_tns_ps": -12501.906395
+    }
+  },
+  "T02": {
+    "tight_results": {
+      "setup_worst_slack_ps": 23.797687,
+      "hold_worst_slack_ps": -214.391485,
+      "setup_tns_ps": 0.0,
+      "hold_tns_ps": -12838.094711
+    },
+    "late_quantizer": {
+      "setup_worst_slack_ps": 212.262213,
+      "hold_worst_slack_ps": -214.391485,
+      "setup_tns_ps": 0.0,
+      "hold_tns_ps": -12838.094711
+    }
+  }
+}

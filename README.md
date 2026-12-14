@@ -1,5 +1,18 @@
 # 3DIC Agent Skills
 
+[**Live leaderboard ↗**](https://zhaozc21.github.io/3dic-agent-skills/) · [Seven tasks](benchmarks/README.md) · [Scoring and downloads](benchmarks/SCORING.md)
+
+The benchmark measures two-tier chip design across a full AES-128 flow and six stage tasks. Each reported task mean covers three Codex attempts without Skills. Only models with complete coverage enter each comparison. Scores use a 100-point display scale. The original engineering metrics and acceptance rules remain available for every attempt.
+
+| Model | Six stage tasks | AES-128 | All seven |
+|---|---:|---:|---:|
+| GPT-6.2 Astra | **81.65** | 66.46 | **79.48** |
+| GPT-6.2 Sol | 74.02 | **66.64** | 72.96 |
+| GPT-6.1 Terra | 72.55 | — | — |
+| GPT-6.1 Sol | — | 33.33 | — |
+
+The following Skill studies use separate paired experiments.
+
 Paper-derived workflows cover **tier assignment, local placement repair, and cross-tier connections** in face-to-face 3D IC design. Each method describes its inputs, the decision it supports, and the evidence to inspect.
 
 [简体中文](README.zh-CN.md) · [Benchmark catalog](benchmarks/README.md) · [Evaluation results](docs/evaluation.md)

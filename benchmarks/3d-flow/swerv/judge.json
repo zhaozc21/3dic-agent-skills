@@ -1,0 +1,129 @@
+{
+  "files": {
+    "inputs/case.json": "d17b7f0dabef8ca141a35761cde6cbaffc13c806f070640913964c021b3aac5d",
+    "inputs/PROMPT.md": "adbd8978f1966989998d8715392270b70764acab881db2186d08b965e72f17a3",
+    "inputs/check.py": "4c85332c21bda9a7a6531c65ad396e987c51a06a13b8bf6c3732eaf2da4044b5",
+    "inputs/proposal.py": "1516948f391d2689936cbe8ecc109b4343d8bd1522786705e566c17ce0170215",
+    "inputs/response-schema.json": "5d6f68eba32d0400ee60c86045d33abb6b1c99fcd1ba7bc2237408c0ea5843c3",
+    "inputs/README.md": "4754a60e5fdb76647ee049b987f7181947cd11b74aa784e214d34aafebde0531",
+    "inputs/check_coordinates.py": "d50d7732d025e8962913e43f876aaf91df85014c896f5a05b6b68611e54202dc",
+    "inputs/design.txt": "678ace5dc68a95380ddd2a315b4c896f34452c2ffbaef4ec25735668c0f8ba32",
+    "inputs/upstream.out": "658a67a9a14ab46c1c84cdec15f562dc7e364652fdca56c4ed2fc3bb2418fd0e",
+    "inputs/requirements.txt": "5ac12bd0818bcb8d874044500b3bce68fb590644727166fbe84f0dbe4ed882b4",
+    "inputs/python": "95c1fa022538a3708ae4688a4d2ba9af2ef5a7d2d25ff190fa5137487fcbc2f3"
+  },
+  "source": {
+    "input_sha256": "ed4346aa2d0b27b69e0f87e2b265601e41680b9fb3ca28f219ce8f23c4b0745e",
+    "placement_sha256": "9ec426b9cfcfc43ccbde9fd0a61576f6057b9695ea44c74142bbb8b3f18c3bdd",
+    "evaluator_sha256": "4f2906e3db1f4ace6f5b760938d960a1c5e639fd6924017286288fd2a97331ac"
+  },
+  "reference_rank": [
+    0,
+    1894,
+    20401,
+    -35
+  ],
+  "scenarios": {
+    "scenario-1": {
+      "reference_rank": [
+        0,
+        197,
+        1926,
+        -18
+      ],
+      "comparison_official_score": 209955308
+    },
+    "scenario-2": {
+      "reference_rank": [
+        0,
+        260,
+        2205,
+        -5
+      ],
+      "comparison_official_score": 209954770
+    },
+    "scenario-3": {
+      "reference_rank": [
+        0,
+        201,
+        1962,
+        0
+      ],
+      "comparison_official_score": 209955331
+    },
+    "scenario-4": {
+      "reference_rank": [
+        0,
+        98,
+        575,
+        0
+      ],
+      "comparison_official_score": 209953857
+    },
+    "scenario-5": {
+      "reference_rank": [
+        0,
+        172,
+        1267,
+        0
+      ],
+      "comparison_official_score": 209954843
+    },
+    "scenario-6": {
+      "reference_rank": [
+        0,
+        260,
+        5163,
+        -3
+      ],
+      "comparison_official_score": 209956043,
+      "reference_is_optimal": false
+    },
+    "scenario-7": {
+      "reference_rank": [
+        0,
+        124,
+        456,
+        0
+      ],
+      "comparison_official_score": 209953857
+    },
+    "scenario-8": {
+      "reference_rank": [
+        0,
+        98,
+        575,
+        0
+      ],
+      "comparison_official_score": 209953857
+    },
+    "scenario-9": {
+      "reference_rank": [
+        0,
+        204,
+        4150,
+        -9
+      ],
+      "comparison_official_score": 209958287,
+      "reference_is_optimal": false
+    },
+    "scenario-10": {
+      "reference_rank": [
+        0,
+        108,
+        855,
+        0
+      ],
+      "comparison_official_score": 209953857
+    },
+    "scenario-11": {
+      "reference_rank": [
+        0,
+        172,
+        1267,
+        0
+      ],
+      "comparison_official_score": 209954843
+    }
+  }
+}

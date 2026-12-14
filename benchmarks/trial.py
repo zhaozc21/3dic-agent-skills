@@ -29,8 +29,8 @@ def read_message(path, limit=16384):
     return None
 
 
-def answer(path):
-    data = read_message(path)
+def answer(path, limit=16384):
+    data = read_message(path, limit)
     if data is None:
         return None
     try:
@@ -51,7 +51,7 @@ def terminate(process):
         process.wait()
 
 
-def codex_command(trial, config, model, effort, prompt):
+def codex_command(trial, config, model, effort, prompt, *, tool_environment=None):
     try:
         cli = config["codex"]
         launcher = Path(cli["launcher"]).expanduser().resolve(strict=True)
@@ -68,6 +68,8 @@ def codex_command(trial, config, model, effort, prompt):
     }
     for directory in cli.get("tool_read_paths", []):
         allowed[str(Path(directory).expanduser().resolve(strict=True))] = "read"
+    shell_env = {"TMP": str(trial.work), "TMPDIR": str(trial.work), "TEMP": str(trial.work)}
+    shell_env.update(tool_environment or {})
     permissions = ", ".join(f"{json.dumps(path)}={json.dumps(access)}" for path, access in allowed.items())
     return [
         str(launcher), "exec", "--ephemeral", "--ignore-user-config", "--skip-git-repo-check", "--json",
@@ -79,8 +81,8 @@ def codex_command(trial, config, model, effort, prompt):
         "-c", 'web_search="disabled"', "-c", 'approval_policy="never"',
         "-c", "apps._default.enabled=false", "-c", 'shell_environment_policy.inherit="none"',
         "-c", "model_reasoning_effort=" + json.dumps(effort),
-        *[item for name in ("TMP", "TMPDIR", "TEMP")
-          for item in ("-c", f"shell_environment_policy.set.{name}=" + json.dumps(str(trial.work)))],
+        *[item for name, value in shell_env.items()
+          for item in ("-c", f"shell_environment_policy.set.{name}=" + json.dumps(value))],
         "--", prompt,
     ]
 

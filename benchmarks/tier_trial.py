@@ -12,7 +12,8 @@ class TierReplay:
     def __init__(self, trial, settings):
         self.trial = trial
         self.openroad = settings["openroad"]
-        self.calibration = tier_judge(trial.case, settings["calibration"])
+        self.calibration_path = settings["calibration"]
+        self.calibration = tier_judge(trial.case, self.calibration_path)
         self.allowed = read_json(trial.assets / "probe-cases.json")
         self.attempted = set()
         self.current = None
@@ -43,7 +44,7 @@ class TierReplay:
                 continue
             directory = self.trial.grading / name
             command = [*tier_arguments(self.trial.case, "probe"), name,
-                       "--openroad", self.openroad, "--out", directory]
+                       "--openroad", self.openroad, "--calibration", self.calibration_path, "--out", directory]
             with directory.with_suffix(".log").open("x") as log:
                 process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
                                            start_new_session=True)

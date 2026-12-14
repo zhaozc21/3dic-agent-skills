@@ -1,6 +1,7 @@
 """Case selection and on-disk trial format shared by the benchmark commands."""
 
 from dataclasses import dataclass
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -34,6 +35,20 @@ def tree_hashes(directory):
 
 def cases():
     return read_json(ROOT / "suite.json")["cases"]
+
+
+def unpack_inputs(package, target):
+    index = package / "packed-inputs.json"
+    if not index.is_file():
+        return
+    for name, expected in read_json(index).items():
+        raw = target / name
+        packed = raw.with_suffix(raw.suffix + ".gz")
+        with gzip.open(packed, "rb") as stream, raw.open("wb") as output:
+            shutil.copyfileobj(stream, output)
+        if file_hash(raw) != expected:
+            raise ValueError(f"Archived question file differs: {name}")
+        packed.unlink()
 
 
 @dataclass(frozen=True)
@@ -93,16 +108,18 @@ class Trial:
             raise ValueError("The prepared inputs changed")
 
     @classmethod
-    def prepare(cls, root, case):
+    def prepare(cls, root, case, materialize=None):
         source = case.directory / "inputs"
         trial = cls(root.resolve(), case)
         trial.root.mkdir(parents=True)
         shutil.copytree(source, trial.assets)
+        unpack_inputs(case.directory, trial.assets)
+        if materialize is not None:
+            materialize(trial.assets)
         for directory in (trial.work, trial.receipts, trial.grading):
             directory.mkdir()
-        # The existing TPU probe utility opens its input list from the answer
-        # directory. Keep the data itself in the read-only inputs directory.
-        if case.engine == "tier":
+        # These question packets use paths relative to the answer directory.
+        if case.engine in ("tier", "placement", "bond"):
             for path in trial.assets.iterdir():
                 (trial.work / path.name).symlink_to(Path("..") / "inputs" / path.name,
                                                      target_is_directory=path.is_dir())
