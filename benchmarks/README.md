@@ -1,5 +1,17 @@
 # Benchmark catalog
 
+[**Live results**](https://zhaozc21.github.io/3dic-agent-skills/) · [Display score and comparison policy](SCORING.md) · [Per-attempt records](results/README.md)
+
+| ID | Circuit | Decision | Budget | Effort |
+|---|---|---|---:|---|
+| T01 | [AES-128](aes128/) | Full two-tier implementation | 5,607 s | Unrecorded |
+| T02 | [TPU 4×4](rtl-3d/tpu-4x4/) | Tier assignment | 420 s | High |
+| T03 | [JPEG](rtl-3d/jpeg/) | Tier assignment | 420 s | Medium |
+| T04 | [Ariane](3d-flow/ariane/) | Joint placement repair | 300 s | Medium |
+| T05 | [SweRV](3d-flow/) | Displacement reduction | 300 s | Medium |
+| T06 | [SweRV](btassign/) | Bond assignment | 420 s | Medium |
+| T07 | [bp](btassign/) | Bond assignment | 420 s | Medium |
+
 ## Run an evaluation
 
 Use Python 3.12 or later and run these commands from the repository root.
